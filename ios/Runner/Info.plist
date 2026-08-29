@@ -66,5 +66,11 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>VaariSarthi needs access to your photo library to attach photos to lost and found reports.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>VaariSarthi needs camera access to take photos of lost persons or belongings.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>VaariSarthi needs microphone access for voice input features.</string>
 </dict>
 </plist>

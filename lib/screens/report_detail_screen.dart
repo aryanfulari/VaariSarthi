@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 import '../models/lost_found_item.dart';
+import '../models/report_options.dart';
 import '../utils/app_theme.dart';
 import '../utils/date_formatters.dart';
 import '../utils/lost_found_theme.dart';
@@ -147,6 +148,15 @@ class ReportDetailScreen extends StatelessWidget {
                       Localizations.localeOf(context).languageCode,
                       report.createdAt),
                 ),
+                if (report.approxAgeBand != null &&
+                    report.approxAgeBand!.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  _buildDetailRow(
+                    icon: Icons.cake_outlined,
+                    label: l10n.approxAgeLabel,
+                    value: displayAgeBand(l10n, report.approxAgeBand),
+                  ),
+                ],
                 if (report.reporterName != null ||
                     report.reporterContact != null) ...[
                   const SizedBox(height: 12),

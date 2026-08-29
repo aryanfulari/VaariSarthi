@@ -443,13 +443,13 @@ abstract class AppLocalizations {
   /// No description provided for @personNameLabel.
   ///
   /// In en, this message translates to:
-  /// **'Name'**
+  /// **'Missing Person\'s Name'**
   String get personNameLabel;
 
   /// No description provided for @personNameHint.
   ///
   /// In en, this message translates to:
-  /// **'Enter their name'**
+  /// **'Enter their full name'**
   String get personNameHint;
 
   /// No description provided for @approxAgeLabel.
@@ -467,13 +467,13 @@ abstract class AppLocalizations {
   /// No description provided for @clothingDescriptionLabel.
   ///
   /// In en, this message translates to:
-  /// **'Clothing Description'**
+  /// **'Clothing / Physical Description'**
   String get clothingDescriptionLabel;
 
   /// No description provided for @clothingDescriptionHint.
   ///
   /// In en, this message translates to:
-  /// **'e.g. White cap, orange shawl'**
+  /// **'e.g. White kurta, black cap, carrying saffron flag'**
   String get clothingDescriptionHint;
 
   /// No description provided for @lastSeenNearLabel.
@@ -481,6 +481,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last Seen Near'**
   String get lastSeenNearLabel;
+
+  /// No description provided for @landmarkLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Landmark / Note (Optional)'**
+  String get landmarkLabel;
+
+  /// No description provided for @landmarkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Near medical tent, water booth'**
+  String get landmarkHint;
 
   /// No description provided for @approxWhenLabel.
   ///
@@ -491,14 +503,62 @@ abstract class AppLocalizations {
   /// No description provided for @additionalDetailsLabel.
   ///
   /// In en, this message translates to:
-  /// **'Additional Details'**
+  /// **'Additional Details (Optional)'**
   String get additionalDetailsLabel;
 
   /// No description provided for @additionalDetailsHint.
   ///
   /// In en, this message translates to:
-  /// **'Any other details that might help'**
+  /// **'Any distinguishing features, medical needs, or other details'**
   String get additionalDetailsHint;
+
+  /// No description provided for @yourNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Name'**
+  String get yourNameLabel;
+
+  /// No description provided for @yourNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name'**
+  String get yourNameHint;
+
+  /// No description provided for @yourContactLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Contact Number'**
+  String get yourContactLabel;
+
+  /// No description provided for @yourContactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 98220 12345'**
+  String get yourContactHint;
+
+  /// No description provided for @photoPickerCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Photo'**
+  String get photoPickerCamera;
+
+  /// No description provided for @photoPickerGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from Gallery'**
+  String get photoPickerGallery;
+
+  /// No description provided for @photoPickerRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Photo'**
+  String get photoPickerRemove;
+
+  /// No description provided for @selectPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Photo'**
+  String get selectPhoto;
 
   /// No description provided for @reportLostItemTitle.
   ///
@@ -632,23 +692,71 @@ abstract class AppLocalizations {
   /// **'Teen (13-19)'**
   String get ageTeen;
 
+  /// No description provided for @ageYoungAdult.
+  ///
+  /// In en, this message translates to:
+  /// **'Young Adult (20-35)'**
+  String get ageYoungAdult;
+
   /// No description provided for @ageAdult.
   ///
   /// In en, this message translates to:
-  /// **'Adult (20-40)'**
+  /// **'Adult (36-50)'**
   String get ageAdult;
 
   /// No description provided for @ageMiddleAged.
   ///
   /// In en, this message translates to:
-  /// **'Middle-aged (41-60)'**
+  /// **'Middle-aged (51-65)'**
   String get ageMiddleAged;
+
+  /// No description provided for @ageSenior.
+  ///
+  /// In en, this message translates to:
+  /// **'Senior (65+)'**
+  String get ageSenior;
 
   /// No description provided for @ageElderly.
   ///
   /// In en, this message translates to:
   /// **'Elderly (60+)'**
   String get ageElderly;
+
+  /// No description provided for @timeWithinLastHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Within the last hour'**
+  String get timeWithinLastHour;
+
+  /// No description provided for @timeOneToThreeHours.
+  ///
+  /// In en, this message translates to:
+  /// **'1 to 3 hours ago'**
+  String get timeOneToThreeHours;
+
+  /// No description provided for @timeThreeToSixHours.
+  ///
+  /// In en, this message translates to:
+  /// **'3 to 6 hours ago'**
+  String get timeThreeToSixHours;
+
+  /// No description provided for @timeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get timeToday;
+
+  /// No description provided for @timeYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get timeYesterday;
+
+  /// No description provided for @timeEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier / More than a day ago'**
+  String get timeEarlier;
 
   /// No description provided for @timeWithinHour.
   ///
@@ -667,12 +775,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Today morning'**
   String get timeTodayMorning;
-
-  /// No description provided for @timeYesterday.
-  ///
-  /// In en, this message translates to:
-  /// **'Yesterday'**
-  String get timeYesterday;
 
   /// No description provided for @timeMoreThanDay.
   ///
@@ -722,11 +824,89 @@ abstract class AppLocalizations {
   /// **'Other'**
   String get itemTypeOther;
 
+  /// No description provided for @selectAgeBand.
+  ///
+  /// In en, this message translates to:
+  /// **'Select approximate age'**
+  String get selectAgeBand;
+
+  /// No description provided for @selectGender.
+  ///
+  /// In en, this message translates to:
+  /// **'Select gender'**
+  String get selectGender;
+
+  /// No description provided for @selectLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Select last seen location'**
+  String get selectLocation;
+
+  /// No description provided for @selectTimeBucket.
+  ///
+  /// In en, this message translates to:
+  /// **'Select approximate time'**
+  String get selectTimeBucket;
+
   /// No description provided for @validationRequiredField.
   ///
   /// In en, this message translates to:
   /// **'This field is required'**
   String get validationRequiredField;
+
+  /// No description provided for @validationNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing person\'s name is required'**
+  String get validationNameRequired;
+
+  /// No description provided for @validationDescriptionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Clothing or physical description is required'**
+  String get validationDescriptionRequired;
+
+  /// No description provided for @validationLocationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen location is required'**
+  String get validationLocationRequired;
+
+  /// No description provided for @validationAgeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select an approximate age'**
+  String get validationAgeRequired;
+
+  /// No description provided for @validationGenderRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a gender'**
+  String get validationGenderRequired;
+
+  /// No description provided for @validationTimeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select approximate time'**
+  String get validationTimeRequired;
+
+  /// No description provided for @validationReporterNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name is required'**
+  String get validationReporterNameRequired;
+
+  /// No description provided for @validationReporterContactRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your contact number is required'**
+  String get validationReporterContactRequired;
+
+  /// No description provided for @validationReporterContactInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid 10-digit phone number'**
+  String get validationReporterContactInvalid;
 
   /// No description provided for @validationEnterValidPhone.
   ///

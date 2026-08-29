@@ -206,10 +206,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addPhotoOptional => 'Add Photo (Optional)';
 
   @override
-  String get personNameLabel => 'Name';
+  String get personNameLabel => 'Missing Person\'s Name';
 
   @override
-  String get personNameHint => 'Enter their name';
+  String get personNameHint => 'Enter their full name';
 
   @override
   String get approxAgeLabel => 'Approximate Age';
@@ -218,22 +218,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String get genderLabel => 'Gender';
 
   @override
-  String get clothingDescriptionLabel => 'Clothing Description';
+  String get clothingDescriptionLabel => 'Clothing / Physical Description';
 
   @override
-  String get clothingDescriptionHint => 'e.g. White cap, orange shawl';
+  String get clothingDescriptionHint =>
+      'e.g. White kurta, black cap, carrying saffron flag';
 
   @override
   String get lastSeenNearLabel => 'Last Seen Near';
 
   @override
+  String get landmarkLabel => 'Landmark / Note (Optional)';
+
+  @override
+  String get landmarkHint => 'e.g. Near medical tent, water booth';
+
+  @override
   String get approxWhenLabel => 'Approximately When';
 
   @override
-  String get additionalDetailsLabel => 'Additional Details';
+  String get additionalDetailsLabel => 'Additional Details (Optional)';
 
   @override
-  String get additionalDetailsHint => 'Any other details that might help';
+  String get additionalDetailsHint =>
+      'Any distinguishing features, medical needs, or other details';
+
+  @override
+  String get yourNameLabel => 'Your Name';
+
+  @override
+  String get yourNameHint => 'Enter your full name';
+
+  @override
+  String get yourContactLabel => 'Your Contact Number';
+
+  @override
+  String get yourContactHint => 'e.g. 98220 12345';
+
+  @override
+  String get photoPickerCamera => 'Take Photo';
+
+  @override
+  String get photoPickerGallery => 'Choose from Gallery';
+
+  @override
+  String get photoPickerRemove => 'Remove Photo';
+
+  @override
+  String get selectPhoto => 'Select Photo';
 
   @override
   String get reportLostItemTitle => 'Report Lost Belonging';
@@ -304,13 +336,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ageTeen => 'Teen (13-19)';
 
   @override
-  String get ageAdult => 'Adult (20-40)';
+  String get ageYoungAdult => 'Young Adult (20-35)';
 
   @override
-  String get ageMiddleAged => 'Middle-aged (41-60)';
+  String get ageAdult => 'Adult (36-50)';
+
+  @override
+  String get ageMiddleAged => 'Middle-aged (51-65)';
+
+  @override
+  String get ageSenior => 'Senior (65+)';
 
   @override
   String get ageElderly => 'Elderly (60+)';
+
+  @override
+  String get timeWithinLastHour => 'Within the last hour';
+
+  @override
+  String get timeOneToThreeHours => '1 to 3 hours ago';
+
+  @override
+  String get timeThreeToSixHours => '3 to 6 hours ago';
+
+  @override
+  String get timeToday => 'Today';
+
+  @override
+  String get timeYesterday => 'Yesterday';
+
+  @override
+  String get timeEarlier => 'Earlier / More than a day ago';
 
   @override
   String get timeWithinHour => 'Within the last hour';
@@ -320,9 +376,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timeTodayMorning => 'Today morning';
-
-  @override
-  String get timeYesterday => 'Yesterday';
 
   @override
   String get timeMoreThanDay => 'More than a day ago';
@@ -349,7 +402,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemTypeOther => 'Other';
 
   @override
+  String get selectAgeBand => 'Select approximate age';
+
+  @override
+  String get selectGender => 'Select gender';
+
+  @override
+  String get selectLocation => 'Select last seen location';
+
+  @override
+  String get selectTimeBucket => 'Select approximate time';
+
+  @override
   String get validationRequiredField => 'This field is required';
+
+  @override
+  String get validationNameRequired => 'Missing person\'s name is required';
+
+  @override
+  String get validationDescriptionRequired =>
+      'Clothing or physical description is required';
+
+  @override
+  String get validationLocationRequired => 'Last seen location is required';
+
+  @override
+  String get validationAgeRequired => 'Please select an approximate age';
+
+  @override
+  String get validationGenderRequired => 'Please select a gender';
+
+  @override
+  String get validationTimeRequired => 'Please select approximate time';
+
+  @override
+  String get validationReporterNameRequired => 'Your name is required';
+
+  @override
+  String get validationReporterContactRequired =>
+      'Your contact number is required';
+
+  @override
+  String get validationReporterContactInvalid =>
+      'Please enter a valid 10-digit phone number';
 
   @override
   String get validationEnterValidPhone => 'Please enter a valid phone number';

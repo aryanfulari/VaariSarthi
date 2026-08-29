@@ -206,10 +206,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get addPhotoOptional => 'फोटो जोडा (ऐच्छिक)';
 
   @override
-  String get personNameLabel => 'नाव';
+  String get personNameLabel => 'हरवलेल्या व्यक्तीचे नाव';
 
   @override
-  String get personNameHint => 'त्यांचे नाव प्रविष्ट करा';
+  String get personNameHint => 'त्यांचे पूर्ण नाव प्रविष्ट करा';
 
   @override
   String get approxAgeLabel => 'अंदाजे वय';
@@ -218,22 +218,54 @@ class AppLocalizationsMr extends AppLocalizations {
   String get genderLabel => 'लिंग';
 
   @override
-  String get clothingDescriptionLabel => 'कपड्यांचे वर्णन';
+  String get clothingDescriptionLabel => 'कपड्यांचे / शारीरिक वर्णन';
 
   @override
-  String get clothingDescriptionHint => 'उदा. पांढरी टोपी, भगवी शाल';
+  String get clothingDescriptionHint =>
+      'उदा. पांढरा कुर्ता, काळी टोपी, भगवा ध्वज घेतलेला';
 
   @override
   String get lastSeenNearLabel => 'शेवटचे कुठे पाहिले';
 
   @override
+  String get landmarkLabel => 'खूण / टीप (ऐच्छिक)';
+
+  @override
+  String get landmarkHint => 'उदा. वैद्यकीय शिबिराजवळ, पाणी केंद्र';
+
+  @override
   String get approxWhenLabel => 'अंदाजे केव्हा';
 
   @override
-  String get additionalDetailsLabel => 'इतर माहिती';
+  String get additionalDetailsLabel => 'इतर माहिती (ऐच्छिक)';
 
   @override
-  String get additionalDetailsHint => 'इतर कोणतीही उपयुक्त माहिती';
+  String get additionalDetailsHint =>
+      'काही विशिष्ट खुणा, वैद्यकीय गरज किंवा इतर माहिती';
+
+  @override
+  String get yourNameLabel => 'तुमचे नाव';
+
+  @override
+  String get yourNameHint => 'तुमचे पूर्ण नाव प्रविष्ट करा';
+
+  @override
+  String get yourContactLabel => 'तुमचा संपर्क क्रमांक';
+
+  @override
+  String get yourContactHint => 'उदा. ९८२२० १२३४५';
+
+  @override
+  String get photoPickerCamera => 'फोटो काढा';
+
+  @override
+  String get photoPickerGallery => 'गॅलरीमधून निवडा';
+
+  @override
+  String get photoPickerRemove => 'फोटो काढा';
+
+  @override
+  String get selectPhoto => 'फोटो निवडा';
 
   @override
   String get reportLostItemTitle => 'हरवलेल्या वस्तूची नोंद';
@@ -303,13 +335,37 @@ class AppLocalizationsMr extends AppLocalizations {
   String get ageTeen => 'किशोरवयीन (१३-१९)';
 
   @override
-  String get ageAdult => 'प्रौढ (२०-४०)';
+  String get ageYoungAdult => 'तरुण (२०-३५)';
 
   @override
-  String get ageMiddleAged => 'मध्यमवयीन (४१-६०)';
+  String get ageAdult => 'प्रौढ (३६-५०)';
+
+  @override
+  String get ageMiddleAged => 'मध्यमवयीन (५१-६५)';
+
+  @override
+  String get ageSenior => 'ज्येष्ठ नागरिक (६५+)';
 
   @override
   String get ageElderly => 'ज्येष्ठ नागरिक (६०+)';
+
+  @override
+  String get timeWithinLastHour => 'मागील एका तासात';
+
+  @override
+  String get timeOneToThreeHours => '१ ते ३ तासांपूर्वी';
+
+  @override
+  String get timeThreeToSixHours => '३ ते ६ तासांपूर्वी';
+
+  @override
+  String get timeToday => 'आज';
+
+  @override
+  String get timeYesterday => 'काल';
+
+  @override
+  String get timeEarlier => 'एका दिवसापेक्षा जास्त पूर्वी';
 
   @override
   String get timeWithinHour => 'मागील एका तासात';
@@ -319,9 +375,6 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get timeTodayMorning => 'आज सकाळी';
-
-  @override
-  String get timeYesterday => 'काल';
 
   @override
   String get timeMoreThanDay => 'एका दिवसापूर्वी';
@@ -348,7 +401,49 @@ class AppLocalizationsMr extends AppLocalizations {
   String get itemTypeOther => 'इतर';
 
   @override
+  String get selectAgeBand => 'अंदाजे वय निवडा';
+
+  @override
+  String get selectGender => 'लिंग निवडा';
+
+  @override
+  String get selectLocation => 'शेवटचे पाहिलेले ठिकाण निवडा';
+
+  @override
+  String get selectTimeBucket => 'अंदाजे वेळ निवडा';
+
+  @override
   String get validationRequiredField => 'हे भरणे आवश्यक आहे';
+
+  @override
+  String get validationNameRequired => 'हरवलेल्या व्यक्तीचे नाव आवश्यक आहे';
+
+  @override
+  String get validationDescriptionRequired =>
+      'कपड्यांचे किंवा शारीरिक वर्णन आवश्यक आहे';
+
+  @override
+  String get validationLocationRequired => 'शेवटचे पाहिलेले ठिकाण आवश्यक आहे';
+
+  @override
+  String get validationAgeRequired => 'कृपया अंदाजे वय निवडा';
+
+  @override
+  String get validationGenderRequired => 'कृपया लिंग निवडा';
+
+  @override
+  String get validationTimeRequired => 'कृपया अंदाजे वेळ निवडा';
+
+  @override
+  String get validationReporterNameRequired => 'तुमचे नाव आवश्यक आहे';
+
+  @override
+  String get validationReporterContactRequired =>
+      'तुमचा संपर्क क्रमांक आवश्यक आहे';
+
+  @override
+  String get validationReporterContactInvalid =>
+      'कृपया वैध १० अंकी फोन नंबर प्रविष्ट करा';
 
   @override
   String get validationEnterValidPhone => 'कृपया वैध फोन नंबर प्रविष्ट करा';
