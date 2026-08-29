@@ -1,0 +1,45 @@
+[
+  { "id": "fac_001", "type": "water",   "name": "Alandi Ghat Water Tanker",         "lat": 18.6791, "lng": 73.9035, "note": "Municipal tanker, refilled 6am and 6pm" },
+  { "id": "fac_002", "type": "toilet",  "name": "Alandi Sant Dnyaneshwar Temple Toilet Block", "lat": 18.6780, "lng": 73.9051, "note": "Separate men/women blocks" },
+
+  { "id": "fac_003", "type": "water",   "name": "Pune Nagar Road Water Point",       "lat": 18.5238, "lng": 73.8612, "note": null },
+  { "id": "fac_004", "type": "toilet",  "name": "Pune Wari Route Mobile Toilets",    "lat": 18.5180, "lng": 73.8545, "note": "Portable units, cleaned every 4 hrs" },
+  { "id": "fac_005", "type": "medical", "name": "Pune Wari Medical Camp",            "lat": 18.5222, "lng": 73.8590, "note": "First aid, ORS, basic medicines" },
+  { "id": "fac_006", "type": "police",  "name": "Pune Wari Bandobast Post",          "lat": 18.5195, "lng": 73.8531, "note": "24hr police point" },
+  { "id": "fac_007", "type": "food",    "name": "Pune Annadan Kendra",               "lat": 18.5211, "lng": 73.8578, "note": "Free meals, breakfast and lunch" },
+
+  { "id": "fac_008", "type": "water",   "name": "Saswad Water Tanker Point",         "lat": 18.3411, "lng": 74.0322, "note": null },
+  { "id": "fac_009", "type": "toilet",  "name": "Saswad Halt Toilet Block",          "lat": 18.3385, "lng": 74.0349, "note": null },
+  { "id": "fac_010", "type": "medical", "name": "Saswad Primary Health Camp",        "lat": 18.3404, "lng": 74.0341, "note": "Doctor on site 6am - 10pm" },
+  { "id": "fac_011", "type": "food",    "name": "Saswad Annadan Kendra",             "lat": 18.3392, "lng": 74.0328, "note": "Free meals" },
+  { "id": "fac_012", "type": "halt",    "name": "Saswad Night Halt Ground",          "lat": 18.3398, "lng": 74.0335, "note": "Scheduled overnight halt" },
+
+  { "id": "fac_013", "type": "water",   "name": "Jejuri Water Tanker",               "lat": 18.2789, "lng": 74.1598, "note": null },
+  { "id": "fac_014", "type": "toilet",  "name": "Jejuri Gad Toilet Block",           "lat": 18.2765, "lng": 74.1623, "note": null },
+  { "id": "fac_015", "type": "police",  "name": "Jejuri Bandobast Post",             "lat": 18.2771, "lng": 74.1602, "note": "24hr police point" },
+
+  { "id": "fac_016", "type": "water",   "name": "Walha Water Point",                 "lat": 18.1679, "lng": 73.8821, "note": null },
+  { "id": "fac_017", "type": "toilet",  "name": "Walha Toilet Block",                "lat": 18.1655, "lng": 73.8845, "note": null },
+  { "id": "fac_018", "type": "rest",    "name": "Walha Rest Shelter",                "lat": 18.1667, "lng": 73.8833, "note": "Shaded rest area, mats provided" },
+
+  { "id": "fac_019", "type": "water",   "name": "Lonand Water Tanker",               "lat": 17.9346, "lng": 74.3654, "note": null },
+  { "id": "fac_020", "type": "toilet",  "name": "Lonand Halt Toilet Block",          "lat": 17.9321, "lng": 74.3679, "note": null },
+  { "id": "fac_021", "type": "medical", "name": "Lonand Medical Camp",               "lat": 17.9333, "lng": 74.3667, "note": "First aid, ORS, basic medicines" },
+
+  { "id": "fac_022", "type": "water",   "name": "Phaltan Water Tanker",              "lat": 17.9812, "lng": 74.4288, "note": null },
+  { "id": "fac_023", "type": "toilet",  "name": "Phaltan Halt Toilet Block",         "lat": 17.9789, "lng": 74.4315, "note": null },
+  { "id": "fac_024", "type": "medical", "name": "Phaltan Wari Medical Camp",         "lat": 17.9800, "lng": 74.4300, "note": "Doctor on site 6am - 10pm" },
+  { "id": "fac_025", "type": "police",  "name": "Phaltan Bandobast Post",            "lat": 17.9785, "lng": 74.4278, "note": "24hr police point" },
+  { "id": "fac_026", "type": "halt",    "name": "Phaltan Night Halt Ground",         "lat": 17.9800, "lng": 74.4300, "note": "Scheduled overnight halt" },
+
+  { "id": "fac_027", "type": "water",   "name": "Natepute Water Point",              "lat": 17.7345, "lng": 75.1154, "note": null },
+  { "id": "fac_028", "type": "toilet",  "name": "Natepute Toilet Block",             "lat": 17.7321, "lng": 75.1179, "note": null },
+  { "id": "fac_029", "type": "food",    "name": "Natepute Annadan Kendra",           "lat": 17.7333, "lng": 75.1167, "note": "Free meals" },
+
+  { "id": "fac_030", "type": "water",   "name": "Pandharpur Chandrabhaga Ghat Water Point", "lat": 17.6801, "lng": 75.3305, "note": null },
+  { "id": "fac_031", "type": "toilet",  "name": "Pandharpur Ghat Toilet Block",      "lat": 17.6779, "lng": 75.3332, "note": null },
+  { "id": "fac_032", "type": "medical", "name": "Pandharpur Wari Medical Camp",      "lat": 17.6795, "lng": 75.3327, "note": "24hr medical camp near Vitthal temple" },
+  { "id": "fac_033", "type": "police",  "name": "Pandharpur Bandobast Post",         "lat": 17.6788, "lng": 75.3310, "note": "24hr police point" },
+  { "id": "fac_034", "type": "food",    "name": "Pandharpur Annadan Kendra",         "lat": 17.6802, "lng": 75.3298, "note": "Free meals, breakfast and lunch" },
+  { "id": "fac_035", "type": "halt",    "name": "Pandharpur Final Halt Ground",      "lat": 17.6792, "lng": 75.3319, "note": "End point of the Wari" }
+]
