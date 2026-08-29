@@ -1,0 +1,8 @@
+{
+  "@@locale": "en",
+  "appTitle": "VaariSarthi",
+  "@appTitle": {
+    "description": "The application title"
+  },
+  "demoWarning": "Demo: alert generated locally. No live integration with police or ambulance services."
+}
