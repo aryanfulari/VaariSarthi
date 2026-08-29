@@ -1,0 +1,228 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>VaariSarthi - Dindi Created</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#aef1c6",
+                        "primary-fixed-dim": "#ffb68a",
+                        "on-secondary-fixed": "#002111",
+                        "on-error-container": "#93000a",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#006481",
+                        "surface-variant": "#e7e2d9",
+                        "emergency-red": "#BA1A1A",
+                        "inverse-on-surface": "#f6f0e7",
+                        "on-tertiary-fixed": "#001f2a",
+                        "outline": "#887366",
+                        "secondary-container": "#acefc3",
+                        "on-primary-fixed": "#321300",
+                        "surface-bright": "#fff9ef",
+                        "surface-container-high": "#ede7de",
+                        "on-tertiary-fixed-variant": "#004d64",
+                        "surface-container-low": "#f9f3ea",
+                        "inverse-primary": "#ffb68a",
+                        "tertiary-container": "#007ea2",
+                        "alert-gold": "#785600",
+                        "on-surface": "#1d1b16",
+                        "inverse-surface": "#32302a",
+                        "secondary": "#2a6a48",
+                        "on-secondary-container": "#2f6e4c",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#dfd9d1",
+                        "surface-white": "#FFFFFF",
+                        "on-tertiary-container": "#fbfdff",
+                        "on-primary-fixed-variant": "#743500",
+                        "secondary-fixed-dim": "#93d5ab",
+                        "surface-container": "#f3ede4",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#0a5132",
+                        "background": "#fff9ef",
+                        "primary": "#954500",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#b65b14",
+                        "on-surface-variant": "#554338",
+                        "tertiary-fixed": "#bee9ff",
+                        "error": "#ba1a1a",
+                        "on-background": "#1d1b16",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e7e2d9",
+                        "tertiary-fixed-dim": "#69d3ff",
+                        "surface": "#fff9ef",
+                        "primary-fixed": "#ffdbc8",
+                        "surface-tint": "#984700",
+                        "on-primary-container": "#fffbff",
+                        "outline-variant": "#dcc1b3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target-min": "48px",
+                        "margin-mobile": "20px",
+                        "base": "8px",
+                        "margin-desktop": "40px",
+                        "gutter": "16px",
+                        "section-gap": "32px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "devanagari-headline": ["Noto Serif Devanagari"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "devanagari-body": ["Noto Serif Devanagari"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "devanagari-headline": ["22px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500" }],
+                        "devanagari-body": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed bg-surface dark:bg-surface-dim shadow-sm flex justify-between items-center px-margin-mobile py-base w-full z-50 docked full-width top-0">
+<button aria-label="Menu" class="w-touch-target-min h-touch-target-min flex items-center justify-start text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-transform duration-200 active:scale-95">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md-mobile font-bold text-primary dark:text-primary-fixed-dim">
+            VaariSarthi
+        </h1>
+<button aria-label="Language Toggle" class="h-touch-target-min flex items-center justify-end text-primary dark:text-primary-fixed-dim font-label-lg hover:opacity-80 transition-transform duration-200 active:scale-95">
+<span class="bg-surface-container-highest px-3 py-1.5 rounded-full font-medium">EN | मराठी</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-margin-mobile pt-24 pb-32">
+<!-- Success Animation / Graphic -->
+<div class="mb-section-gap relative flex items-center justify-center w-32 h-32">
+<div class="absolute inset-0 bg-secondary-fixed rounded-full blur-xl opacity-40 animate-pulse"></div>
+<div class="bg-secondary text-on-secondary rounded-full w-24 h-24 flex items-center justify-center shadow-lg relative z-10 border-4 border-surface">
+<span class="material-symbols-outlined text-6xl icon-fill">check_circle</span>
+</div>
+</div>
+<!-- Headline -->
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-2 text-center">
+            Dindi Created Successfully!
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant text-center max-w-sm mb-section-gap">
+            Your journey group is ready. Share this ID with your members so they can join your group.
+        </p>
+<!-- Dindi ID Card -->
+<div class="w-full max-w-md bg-surface-container-lowest rounded-[24px] shadow-lg border border-outline-variant/20 p-6 flex flex-col items-center gap-6 relative overflow-hidden">
+<!-- Decorative background element -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed rounded-bl-full opacity-30 -z-0"></div>
+<div class="relative z-10 w-full flex flex-col items-center">
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-widest mb-2">Your Dindi ID</span>
+<div class="bg-surface-container-low border-2 border-primary/20 w-full rounded-xl py-4 px-6 flex items-center justify-between group hover:border-primary/50 transition-colors cursor-pointer" onclick="copyId()">
+<span class="font-headline-md text-headline-md-mobile text-on-surface tracking-wide" id="dindi-id">#VS-789012</span>
+<button aria-label="Copy ID" class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center hover:opacity-80 transition-transform active:scale-90">
+<span class="material-symbols-outlined">content_copy</span>
+</button>
+</div>
+<div class="mt-3 text-secondary font-label-sm opacity-0 transition-opacity duration-300 flex items-center gap-1" id="copy-feedback">
+<span class="material-symbols-outlined text-[16px]">check</span> ID Copied to clipboard
+                </div>
+</div>
+</div>
+<!-- Primary Action -->
+<div class="w-full max-w-md mt-section-gap">
+<button class="w-full h-touch-target-min bg-primary text-on-primary font-headline-sm text-headline-sm rounded-full shadow-md flex items-center justify-center gap-2 hover:bg-surface-tint transition-all duration-300 active:scale-95" onclick="window.location.href='#'">
+<span class="">Next: Add Members</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="w-full h-touch-target-min mt-4 text-primary font-label-lg text-label-lg flex items-center justify-center hover:underline opacity-80" onclick="window.location.href='#'">
+                Go to Dashboard
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-base left-margin-mobile right-margin-mobile rounded-full shadow-lg bg-surface-container-lowest/90 backdrop-blur-md z-50">
+<ul class="flex justify-around items-center px-base pb-2 pt-2 w-full">
+<!-- Inactive: Home -->
+<li class="flex-1 flex justify-center">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-all duration-300 active:scale-90 rounded-xl w-full h-full" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+</li>
+<!-- Inactive: Route -->
+<li class="flex-1 flex justify-center">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-all duration-300 active:scale-90 rounded-xl w-full h-full" href="#">
+<span class="material-symbols-outlined mb-1">map</span>
+<span class="font-label-sm text-label-sm">Route</span>
+</a>
+</li>
+<!-- ACTIVE: Dindi -->
+<li class="flex-1 flex justify-center relative">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl p-2 shadow-md transition-all duration-300 active:scale-90 w-full h-full" href="#"><span class="material-symbols-outlined icon-fill mb-1">groups</span><span class="font-label-sm text-label-sm font-bold">Dindi</span></a>
+
+</li>
+<!-- Inactive: Lost & Found -->
+<li class="flex-1 flex justify-center">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-all duration-300 active:scale-90 rounded-xl w-full h-full" href="#">
+<span class="material-symbols-outlined mb-1">person_search</span>
+<span class="font-label-sm text-[10px] leading-tight text-center">Lost &amp; Found</span>
+</a>
+</li>
+<!-- Inactive: More -->
+<li class="flex-1 flex justify-center">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-surface-variant/50 transition-all duration-300 active:scale-90 rounded-xl w-full h-full" href="#">
+<span class="material-symbols-outlined mb-1">more_horiz</span>
+<span class="font-label-sm text-label-sm">More</span>
+</a>
+</li>
+</ul>
+</nav>
+<script>
+        function copyId() {
+            const idText = document.getElementById('dindi-id').innerText;
+            navigator.clipboard.writeText(idText).then(() => {
+                const feedback = document.getElementById('copy-feedback');
+                feedback.classList.remove('opacity-0');
+                setTimeout(() => {
+                    feedback.classList.add('opacity-0');
+                }, 2000);
+            });
+        }
+    </script>
+
+
+</body></html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>VaariSarthi - Create a Dindi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#aef1c6",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#acefc3",
+                        "primary-fixed-dim": "#ffb68a",
+                        "surface-dim": "#dfd9d1",
+                        "outline": "#887366",
+                        "tertiary-fixed": "#bee9ff",
+                        "on-background": "#1d1b16",
+                        "surface-container": "#f3ede4",
+                        "alert-gold": "#785600",
+                        "primary": "#954500",
+                        "tertiary": "#006481",
+                        "on-surface-variant": "#554338",
+                        "surface": "#fff9ef",
+                        "secondary-fixed-dim": "#93d5ab",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e7e2d9",
+                        "on-primary": "#ffffff",
+                        "surface-white": "#FFFFFF",
+                        "on-secondary-fixed-variant": "#0a5132",
+                        "surface-variant": "#e7e2d9",
+                        "tertiary-fixed-dim": "#69d3ff",
+                        "on-primary-container": "#fffbff",
+                        "outline-variant": "#dcc1b3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#984700",
+                        "surface-container-high": "#ede7de",
+                        "on-tertiary-fixed": "#001f2a",
+                        "on-surface": "#1d1b16",
+                        "primary-container": "#b65b14",
+                        "on-secondary-fixed": "#002111",
+                        "on-primary-fixed-variant": "#743500",
+                        "surface-bright": "#fff9ef",
+                        "background": "#fff9ef",
+                        "inverse-primary": "#ffb68a",
+                        "secondary": "#2a6a48",
+                        "surface-container-low": "#f9f3ea",
+                        "tertiary-container": "#007ea2",
+                        "on-tertiary-container": "#fbfdff",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#2f6e4c",
+                        "inverse-on-surface": "#f6f0e7",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#321300",
+                        "primary-fixed": "#ffdbc8",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#32302a",
+                        "emergency-red": "#BA1A1A",
+                        "on-tertiary-fixed-variant": "#004d64"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "touch-target-min": "48px",
+                        "margin-desktop": "40px",
+                        "base": "8px",
+                        "section-gap": "32px",
+                        "margin-mobile": "20px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "devanagari-body": ["Noto Serif Devanagari"],
+                        "headline-lg-mobile": ["Inter"],
+                        "devanagari-headline": ["Noto Serif Devanagari"],
+                        "headline-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "devanagari-body": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "devanagari-headline": ["22px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[style*="FILL' 1"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-[100px] font-sans">
+<!-- TopAppBar -->
+<header class="bg-background text-primary docked full-width top-0 bg-background flex justify-between items-center px-margin-mobile w-full h-touch-target-min z-40 sticky">
+<button class="flex items-center justify-center w-12 h-12 rounded-full hover:bg-surface-variant/50 transition-colors active:scale-95 transition-transform text-primary">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">VaariSarthi</h1>
+<button class="flex items-center px-3 py-1.5 rounded-full bg-surface-variant/30 hover:bg-surface-variant/50 transition-colors text-primary font-label-lg text-label-lg active:scale-95 transition-transform">
+            EN | मराठी
+        </button>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-margin-mobile pt-section-gap flex flex-col gap-section-gap max-w-2xl mx-auto w-full">
+<!-- Header Section -->
+<section class="flex flex-col gap-base">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Create Your Dindi</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Form your walking group to stay connected and safe throughout the pilgrimage.</p>
+</section>
+<!-- Form Card -->
+<div class="bg-surface-white rounded-[24px] p-gutter shadow-[0px_4px_20px_rgba(26,26,26,0.08)] flex flex-col gap-section-gap">
+<!-- Group Size Selection -->
+<div class="flex flex-col gap-gutter">
+<label class="font-headline-sm text-headline-sm text-on-surface">Dindi Name</label>
+<div class="flex flex-col">
+<input class="w-full bg-surface-container-low border-none rounded-xl h-12 px-4 font-body-md text-on-surface focus:ring-2 focus:ring-primary" placeholder="e.g., Mauli Dindi" type="text">
+</div>
+<hr class="border-surface-variant mt-4">
+</div><div class="flex flex-col gap-gutter">
+<div class="flex justify-between items-center">
+<label class="font-headline-sm text-headline-sm text-on-surface">Maximum Group Size</label>
+<span class="font-headline-md text-headline-md text-primary bg-primary-fixed px-3 py-1 rounded-lg" id="groupSizeValue">12</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">For safety, groups are limited to 10-15 members.</p>
+<input class="w-full h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-primary" max="15" min="10" oninput="document.getElementById('groupSizeValue').innerText = this.value" type="range" value="12">
+<div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant px-1">
+<span class="">10</span>
+<span class="">15</span>
+</div>
+</div>
+<hr class="border-surface-variant">
+<!-- Journey Details -->
+<div class="flex flex-col gap-gutter">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Journey Route</h3>
+<div class="relative flex flex-col gap-4">
+<!-- Vertical Line connecting points -->
+<div class="absolute left-[23px] top-[30px] bottom-[30px] w-0.5 bg-surface-variant z-0"></div>
+<!-- Starting Point -->
+<div class="flex items-center gap-3 relative z-10">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center shrink-0 shadow-sm border-4 border-surface-white">
+<span class="material-symbols-outlined text-primary" data-icon="location_on" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div class="flex-grow flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-1">Starting Point</label>
+<select class="w-full bg-[#EDE3CE] border-none rounded-xl h-12 px-4 font-body-md text-on-surface focus:ring-2 focus:ring-primary appearance-none cursor-pointer">
+<option disabled="" selected="" value="">Select start location</option>
+<option value="alandi">Alandi</option>
+<option value="dehu">Dehu</option>
+<option value="pune">Pune</option>
+</select>
+</div>
+</div>
+<!-- Ending Point -->
+<div class="flex items-center gap-3 relative z-10">
+<div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center shrink-0 border-4 border-surface-white">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="flag">flag</span>
+</div>
+<div class="flex-grow flex flex-col">
+<label class="font-label-sm text-label-sm text-on-surface-variant mb-1">Ending Point</label>
+<input class="w-full bg-surface-container-highest border-none rounded-xl h-12 px-4 font-body-md text-on-surface focus:outline-none cursor-not-allowed" readonly="" type="text" value="Pandharpur">
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="w-full bg-primary text-on-primary rounded-full h-14 font-headline-sm text-headline-sm shadow-md active:scale-95 transition-transform flex items-center justify-center gap-2 hover:opacity-90">
+            Create &amp; Get Dindi ID
+            <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-surface-white shadow-[0px_4px_20px_rgba(26,26,26,0.08)] fixed bottom-base left-1/2 -translate-x-1/2 w-[calc(100%-40px)] rounded-full mb-4 bg-surface-white/90 backdrop-blur-md z-50 flex justify-around items-center px-margin-mobile py-2 md:hidden">
+<!-- Home (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:opacity-80 transition-opacity active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<!-- Journey (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:opacity-80 transition-opacity active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="map">map</span>
+<span class="font-label-sm text-label-sm">Journey</span>
+</a>
+<!-- Dindi (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 hover:opacity-80 transition-opacity active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="groups" style="font-variation-settings: 'FILL' 1;">groups</span>
+<span class="font-label-sm text-label-sm">Dindi</span>
+</a>
+<!-- SOS (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:opacity-80 transition-opacity active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-emergency-red mb-1" data-icon="emergency">emergency</span>
+<span class="font-label-sm text-label-sm">SOS</span>
+</a>
+</nav>
+
+
+</body></html>

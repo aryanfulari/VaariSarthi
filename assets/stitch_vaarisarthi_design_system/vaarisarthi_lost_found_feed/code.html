@@ -1,0 +1,241 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<title>VaariSarthi - Lost &amp; Found</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#69d3ff",
+                        "tertiary-fixed": "#bee9ff",
+                        "on-primary-fixed-variant": "#743500",
+                        "on-error": "#ffffff",
+                        "emergency-red": "#BA1A1A",
+                        "tertiary": "#006481",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed-dim": "#ffb68a",
+                        "on-surface-variant": "#554338",
+                        "on-tertiary-fixed-variant": "#004d64",
+                        "on-secondary-fixed-variant": "#0a5132",
+                        "surface-container": "#f3ede4",
+                        "primary-fixed": "#ffdbc8",
+                        "secondary-fixed-dim": "#93d5ab",
+                        "on-tertiary-container": "#fbfdff",
+                        "surface-variant": "#e7e2d9",
+                        "surface-container-low": "#f9f3ea",
+                        "primary-container": "#b65b14",
+                        "tertiary-container": "#007ea2",
+                        "primary": "#954500",
+                        "on-primary-fixed": "#321300",
+                        "alert-gold": "#785600",
+                        "on-background": "#1d1b16",
+                        "inverse-on-surface": "#f6f0e7",
+                        "secondary": "#2a6a48",
+                        "on-surface": "#1d1b16",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#aef1c6",
+                        "surface-container-highest": "#e7e2d9",
+                        "outline": "#887366",
+                        "on-tertiary-fixed": "#001f2a",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#fff9ef",
+                        "surface-white": "#FFFFFF",
+                        "on-primary-container": "#fffbff",
+                        "surface-dim": "#dfd9d1",
+                        "outline-variant": "#dcc1b3",
+                        "surface-container-high": "#ede7de",
+                        "on-secondary-fixed": "#002111",
+                        "inverse-primary": "#ffb68a",
+                        "inverse-surface": "#32302a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#984700",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#acefc3",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#2f6e4c",
+                        "background": "#fff9ef",
+                        "surface-bright": "#fff9ef",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "gutter": "16px",
+                        "touch-target-min": "48px",
+                        "base": "8px",
+                        "section-gap": "32px",
+                        "margin-mobile": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "devanagari-body": ["Noto Serif Devanagari"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "devanagari-headline": ["Noto Serif Devanagari"],
+                        "label-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "devanagari-body": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "devanagari-headline": ["22px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md antialiased md:hidden pb-safe">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-dim flex justify-between items-center px-margin-mobile h-touch-target-min w-full z-40 border-b border-surface-variant">
+<div class="flex items-center gap-2">
+<img alt="VaariSarthi Logo" class="h-8 w-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC934sd4uTJmkS0xrRJ5ExybgEOL9YT2K-VVPb-m0qEIHYBY0aY5onJjt7TSpPubL0AQa7ccOUseaHy77dfVovY_PvS6wLKxP3Lo3SH7r1lm708vlRWA_HytZ4Ci7h1wcP2ZWm1cyDzRcyPh-eHU8ev-3ocfU5M68QJY2UiEXyhEe0x7GwcAkKpMwkkkLELkBtYSS46HQrrHoTzM5pMWVAmjBCjCv5r3LQ_TfEkEQq9pxY_vGXw2j6IqWCKCxxm9k-ezQ">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-primary-fixed-dim font-bold tracking-tight"><br></span>
+</div>
+<button class="h-8 px-3 rounded-full bg-surface-variant flex items-center justify-center font-label-sm text-label-sm text-on-surface-variant active:scale-95 duration-100">
+            EN | मराठी
+        </button>
+</header>
+<!-- Main Content Canvas -->
+<main class="px-margin-mobile pt-4 pb-32 flex flex-col gap-section-gap">
+<!-- Filter Tabs -->
+<div class="flex gap-2 overflow-x-auto hide-scrollbar -mx-margin-mobile px-margin-mobile pb-2">
+<button class="px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg whitespace-nowrap">All Reports</button>
+<button class="px-4 py-2 rounded-full border border-outline text-on-surface-variant font-label-lg text-label-lg whitespace-nowrap">Missing Persons</button>
+<button class="px-4 py-2 rounded-full border border-outline text-on-surface-variant font-label-lg text-label-lg whitespace-nowrap">Lost Items</button>
+<button class="px-4 py-2 rounded-full border border-outline text-on-surface-variant font-label-lg text-label-lg whitespace-nowrap">Found Items</button>
+</div>
+<!-- Feed List -->
+<div class="flex flex-col gap-4">
+<!-- Card 1: Missing Person (High Priority) -->
+<article class="bg-surface-white rounded-3xl p-4 shadow-[0px_4px_20px_rgba(26,26,26,0.08)] flex flex-col gap-3 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-emergency-red"></div>
+<div class="flex justify-between items-start">
+<div class="flex gap-2 items-center">
+<span class="bg-error-container text-on-error-container px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Lost Person</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span> 30 mins ago</span>
+</div>
+<button class="text-on-surface-variant"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">more_vert</span></button>
+</div>
+<div class="flex gap-4">
+<img class="w-20 h-20 rounded-xl object-cover bg-surface-variant shrink-0" data-alt="A portrait photo of an elderly Indian man wearing traditional white Warkari clothing and a cap, looking slightly concerned, set against a blurred background of a dusty rural road during the daytime. High contrast, realistic style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHPS7XXBwX6d1T6pztUN0whhp8GuN2d_ekrW5GNXsNcS5OkA7RZxM0tg85mwXGsRlqxtsGCCWtf47CdTYg5SwwiDhCIBscbvU1u2Hw_dY8LoCsvh9bAznv67Idfg0fNbey9wP-GR0xrwH9l8H-grV83SwWbeOC0aohavXrCx0TNBsf9SZfurdh26f3prPoN55rHLymsDiy6g7siN3CMX5JrsnbtirSbtZg1ohyC8jUoyx_0mTrts_3">
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Vithalrao Shinde, 72</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Wearing white kurta, black cap. Last seen near the main medical camp. Doesn't speak Hindi well.</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">location_on</span>
+<span class="">Near Walha Medical Tent</span>
+</div>
+<div class="pt-2 border-t border-surface-variant flex gap-2">
+<button class="flex-1 bg-emergency-red text-on-error py-2 rounded-full font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-95 transition-transform"><span class="material-symbols-outlined text-[18px]">call</span> Contact Family</button>
+</div>
+</article>
+<!-- Card 2: Found Item (Image provided) -->
+<article class="bg-surface-white rounded-3xl p-4 shadow-[0px_4px_20px_rgba(26,26,26,0.08)] flex flex-col gap-3 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<div class="flex justify-between items-start">
+<div class="flex gap-2 items-center">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Found Item</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span> 2 hrs ago</span>
+</div>
+</div>
+<div class="flex gap-4">
+<img alt="Found Item" class="w-20 h-20 rounded-xl object-cover bg-surface-variant shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAv0QVjPYzdERMKdNJ6Oj5uH4XqwMc68mj11AEYp1ydsJTLqdK-qqJNea2j9gFnwkm9lXJ1z6ucp_Drn8EIx7bikgaS07Ez-fuZdeo0QUe1GJiJdW2IT62Y8gQo1UlZv5phL3UMrV38Lkf0PYuUfwshb7a-0_PZ4uZp3OXWf18SVOXM351qP9aqUyMl3FA38vmlyoDz0XXJwYbIkqNwuXaUQns4uCWhBQlx0qQk5-Vl9p-GioihmMziaKODFzpKWSd6Aw">
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Cloth Bag with Belongings</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Found a small saffron cloth bag containing a steel water bottle and some medicines.</p>
+</div>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">location_on</span>
+<span class="">Left at Camp 4 Desk</span>
+</div>
+</article>
+<!-- Card 3: Lost Item (No Image) -->
+<article class="bg-surface-white rounded-3xl p-4 shadow-[0px_4px_20px_rgba(26,26,26,0.08)] flex flex-col gap-3 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-alert-gold"></div>
+<div class="flex justify-between items-start">
+<div class="flex gap-2 items-center">
+<span class="bg-[#ffefa8] text-[#5e4900] px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider">Lost Item</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">schedule</span> 5 hrs ago</span>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Brown Leather Wallet</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lost my wallet containing ID cards and some cash somewhere during the morning walk.</p>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-alert-gold text-[18px]">location_on</span>
+<span class="">Between Saswad and Jejuri</span>
+</div>
+</article>
+</div>
+</main>
+<!-- Floating Action Buttons -->
+<div class="fixed bottom-24 right-margin-mobile flex flex-col gap-4 z-40 items-end">
+<!-- Voice Assistant FAB -->
+<button class="h-12 w-12 rounded-full bg-tertiary-container text-on-tertiary-container shadow-lg flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+<!-- Report New FAB -->
+<button class="h-14 w-14 rounded-xl bg-primary text-on-primary shadow-lg flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 0;">add</span>
+</button>
+</div>
+<!-- BottomNavBar (Semantic Shell) -->
+<nav class="fixed bottom-4 left-margin-mobile right-margin-mobile flex justify-around items-center h-16 bg-surface-white/80 dark:bg-inverse-surface/90 rounded-full shadow-[0px_-4px_20px_rgba(26,26,26,0.08)] backdrop-blur-md z-50 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:bg-surface-container-high transition-all active:scale-90 w-16 h-full" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:bg-surface-container-high transition-all active:scale-90 w-16 h-full" href="#">
+<span class="material-symbols-outlined" data-icon="map" style="font-variation-settings: 'FILL' 0;">map</span>
+<span class="font-label-sm text-label-sm mt-1">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:bg-surface-container-high transition-all active:scale-90 w-16 h-full" href="#">
+<span class="material-symbols-outlined text-emergency-red" data-icon="emergency" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="font-label-sm text-label-sm mt-1 text-emergency-red">SOS</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:bg-surface-container-high transition-all active:scale-90 w-16 h-full" href="#">
+<span class="material-symbols-outlined" data-icon="group" style="font-variation-settings: 'FILL' 0;">group</span>
+<span class="font-label-sm text-label-sm mt-1">Dindi</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 h-12 my-2 w-auto active:scale-90 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person_search" style="font-variation-settings: 'FILL' 1;">person_search</span>
+<span class="font-label-sm text-label-sm mt-0.5">Lost</span>
+</a>
+</nav>
+
+
+</body></html>

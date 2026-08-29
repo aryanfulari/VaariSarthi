@@ -1,0 +1,448 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<title>My Dindi - VaariSarthi</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#fff9ef",
+                      "on-tertiary-fixed-variant": "#004d64",
+                      "tertiary-container": "#007ea2",
+                      "inverse-primary": "#ffb68a",
+                      "inverse-surface": "#32302a",
+                      "surface-container-high": "#ede7de",
+                      "on-tertiary-fixed": "#001f2a",
+                      "outline-variant": "#dcc1b3",
+                      "error-container": "#ffdad6",
+                      "on-secondary-container": "#2f6e4c",
+                      "inverse-on-surface": "#f6f0e7",
+                      "secondary-container": "#acefc3",
+                      "outline": "#887366",
+                      "on-primary-fixed": "#321300",
+                      "surface-tint": "#984700",
+                      "on-primary-fixed-variant": "#743500",
+                      "tertiary-fixed-dim": "#69d3ff",
+                      "on-secondary-fixed-variant": "#0a5132",
+                      "secondary-fixed": "#aef1c6",
+                      "error": "#ba1a1a",
+                      "surface-white": "#FFFFFF",
+                      "alert-gold": "#785600",
+                      "surface-bright": "#fff9ef",
+                      "on-surface-variant": "#554338",
+                      "on-surface": "#1d1b16",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed": "#002111",
+                      "tertiary-fixed": "#bee9ff",
+                      "surface-variant": "#e7e2d9",
+                      "on-tertiary-container": "#fbfdff",
+                      "secondary": "#2a6a48",
+                      "primary-fixed-dim": "#ffb68a",
+                      "on-error-container": "#93000a",
+                      "on-secondary": "#ffffff",
+                      "on-background": "#1d1b16",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container": "#f3ede4",
+                      "surface-container-highest": "#e7e2d9",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "tertiary": "#006481",
+                      "primary-container": "#b65b14",
+                      "surface-dim": "#dfd9d1",
+                      "emergency-red": "#BA1A1A",
+                      "on-primary-container": "#fffbff",
+                      "surface-container-low": "#f9f3ea",
+                      "secondary-fixed-dim": "#93d5ab",
+                      "background": "#fff9ef",
+                      "primary": "#954500",
+                      "primary-fixed": "#ffdbc8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "8px",
+                      "margin-mobile": "20px",
+                      "touch-target-min": "48px",
+                      "margin-desktop": "40px",
+                      "gutter": "16px",
+                      "section-gap": "32px"
+              },
+              "fontFamily": {
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "devanagari-body": [
+                              "Noto Serif Devanagari"
+                      ],
+                      "devanagari-headline": [
+                              "Noto Serif Devanagari"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.1px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "devanagari-body": [
+                              "18px",
+                              {
+                                      "lineHeight": "30px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "devanagari-headline": [
+                              "22px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+          .lang-marathi .en-text { display: none; }
+          .lang-en .mr-text { display: none; }
+          .member-card-expanded { max-height: 0; opacity: 0; transition: all 0.3s ease-out; overflow: hidden; }
+          .expanded .member-card-expanded { max-height: 500px; opacity: 1; padding-top: 16px; margin-top: 16px; border-top: 1px solid theme('colors.surface-variant'); }
+          .nav-shadow { box-shadow: 0px 4px 20px rgba(26,26,26,0.08); }
+          .card-shadow { box-shadow: 0px 4px 20px rgba(26, 26, 26, 0.08); }
+      </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen lang-en pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface flex justify-between items-center px-margin-mobile md:px-margin-desktop py-base w-full fixed top-0 z-50 flat no shadows h-16" id="top-nav">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVHPZWlSZWmEKFZ7dleB_8KffG3zMJnpxC43Ee7pJFtqcX-52ibipBDNSfA-FLz6_mN_ZcM-NIm2zi2st7LV5slerErCgyoE0hekBUxBO4MXID1uufwZD1WHB0b7E-g5cMAeRD_CLrMR-KBsdz4Bv1CH3dyUI6RDJaV0FEa89055Eg3RKFTyRGn39CKvbpmpXDEybYNwDVu_MQZfyJOCECXcVbd4rGPM6h8WYrfCMNtY4RK7sU1jcqgCjLIlbP9diaQQ" alt="VaariSarthi Logo" class="w-full h-full object-contain">
+</div>
+<h1 class="font-headline-md text-headline-md-mobile font-bold text-primary">VaariSarthi</h1>
+</div>
+<button class="font-label-lg text-label-lg text-primary hover:bg-surface-variant/50 transition-colors px-3 py-1 rounded-full border border-primary/20 bg-primary/5 active:scale-95 duration-100 min-h-touch-target-min flex items-center justify-center" id="langToggle">
+            EN | मराठी
+        </button>
+</header>
+<!-- Main Content -->
+<main class="pt-24 px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto flex flex-col gap-section-gap">
+<!-- Header Section -->
+<section class="flex flex-col gap-2">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary-container">
+<span class="en-text">My Dindi</span>
+<span class="mr-text font-devanagari-headline text-devanagari-headline">माझी दिंडी</span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="groups">groups</span>
+<span class="en-text">Dnyanoba-Tukaram Dindi</span>
+<span class="mr-text font-devanagari-body text-devanagari-body">ज्ञानोबा-तुकाराम दिंडी</span>
+</p>
+</section>
+<!-- Member List (Bento-ish Grid on Web, List on Mobile) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Member Card 1 (Leader - Expanded State Example) -->
+<div class="bg-surface-container-lowest rounded-[24px] p-gutter card-shadow cursor-pointer member-row" onclick="this.classList.toggle('expanded')">
+<div class="flex items-center justify-between min-h-touch-target-min">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-variant flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of an elderly Indian man with a traditional Gandhi topi (cap), smiling gently. Soft warm morning light, cream background. High quality photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCe0GZgRwxuQWEaSkhyTWEu49kxA-kjpxFaaOWmm-CLoQCHrOAYqZ8ed25cgLxjIjQBfl3CjCruUFRkbwRWRa4Xm1UAdFxtjZ4DHzkpxevU2N6TZS7SdZRal_vMzUKR477QAUvdqwgcH5WzTbM1SYmsHRYeDPlkAAMw29mFTseGoekKPSRhy6TpAIHnfVV9A33znXd3k_YA2oQnPEZJjBWWTJhLSbc2551Hkrgzej0JlcCfnQhS25RN">
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span class="en-text">Ramdas More (Leader)</span>
+<span class="mr-text font-devanagari-headline text-devanagari-headline">रामदास मोरे (प्रमुख)</span>
+</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="location_on">location_on</span>
+<span class="en-text">Nearby</span>
+<span class="mr-text font-devanagari-body text-[14px]">जवळ</span>
+</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+<span class="font-label-sm text-label-sm en-text">Within Zone</span>
+<span class="font-label-sm text-label-sm mr-text font-devanagari-body text-[12px]">झोनमध्ये</span>
+</div>
+</div>
+</div>
+<!-- Expanded Details -->
+<div class="member-card-expanded">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface p-3 rounded-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant en-text">Blood Group</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mr-text font-devanagari-body text-[12px]">रक्तगट</p>
+<p class="font-body-md text-body-md text-error font-bold mt-1">O+</p>
+</div>
+<div class="bg-surface p-3 rounded-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant en-text">Emergency Contact</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mr-text font-devanagari-body text-[12px]">आणीबाणी संपर्क</p>
+<p class="font-body-md text-body-md text-on-surface mt-1">+91 98765 43210</p>
+</div>
+<div class="bg-surface p-3 rounded-lg col-span-2">
+<p class="font-label-sm text-label-sm text-on-surface-variant en-text">Medical Conditions</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mr-text font-devanagari-body text-[12px]">वैद्यकीय स्थिती</p>
+<p class="font-body-md text-body-md text-on-surface mt-1">
+<span class="en-text">Hypertension</span>
+<span class="mr-text font-devanagari-body text-devanagari-body">उच्च रक्तदाब</span>
+</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Member Card 2 (Outside Zone) -->
+<div class="bg-surface-container-lowest rounded-[24px] p-gutter card-shadow cursor-pointer member-row" onclick="this.classList.toggle('expanded')">
+<div class="flex items-center justify-between min-h-touch-target-min">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-variant flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of an Indian woman in a simple cotton saree, looking slightly concerned. Soft diffused outdoor lighting, warm tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHxRSJ51d6Artn4HpCVzQzkVlvZc8fYbffk-_0CMxIcOAjSNrMzwy7m_DH7Zvj5BemEzGNviWVQwlNnIQ5A3l02GHpI-yOQjb2yMJUKIe5WcZrKPfP-sOWSyWFoCQfyPLOghSbaTIy_UDY_IToAhDxKBMdBK3eKQU4zPBSIr7bHVvdduCngEWEfMqCJjZ__aNC2qxTOvrR_HvfmnhMNOC6HIb1ZqkYxljjf8TfDWBs2HpodgOBui5r">
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span class="en-text">Sunita Patil</span>
+<span class="mr-text font-devanagari-headline text-devanagari-headline">सुनीता पाटील</span>
+</h3>
+<p class="font-label-sm text-label-sm text-error flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="explore">explore</span>
+<span class="en-text">450m away</span>
+<span class="mr-text font-devanagari-body text-[14px]">४५० मी दूर</span>
+</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="bg-error-container text-on-error-container px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="warning">warning</span>
+<span class="font-label-sm text-label-sm en-text">Outside Zone</span>
+<span class="font-label-sm text-label-sm mr-text font-devanagari-body text-[12px]">झोनबाहेर</span>
+</div>
+</div>
+</div>
+<!-- Expanded Details -->
+<div class="member-card-expanded">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface p-3 rounded-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant en-text">Blood Group</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mr-text font-devanagari-body text-[12px]">रक्तगट</p>
+<p class="font-body-md text-body-md text-error font-bold mt-1">B+</p>
+</div>
+<div class="bg-surface p-3 rounded-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant en-text">Emergency Contact</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mr-text font-devanagari-body text-[12px]">आणीबाणी संपर्क</p>
+<p class="font-body-md text-body-md text-on-surface mt-1">+91 91234 56789</p>
+</div>
+<div class="bg-surface p-3 rounded-lg col-span-2">
+<button class="w-full bg-primary text-on-primary py-2 rounded-full font-label-lg text-label-lg flex items-center justify-center gap-2 min-h-[48px]">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+<span class="en-text">Call Sunita</span>
+<span class="mr-text font-devanagari-body text-devanagari-body">सुनीताला कॉल करा</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Member Card 3 (Within Zone) -->
+<div class="bg-surface-container-lowest rounded-[24px] p-gutter card-shadow cursor-pointer member-row" onclick="this.classList.toggle('expanded')">
+<div class="flex items-center justify-between min-h-touch-target-min">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-variant flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of a young Indian man, energetic, carrying a traditional flag (Pataka) on his shoulder. Bright sunny day, warm colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOQAeUiArDSlO8SEJ82mm4Dqj7VtMMaBCXlZAI5Dfmh-AsZ3Y53uWcg_B5nvLBQ-M7WeW5fUkZBu7WBZVCEYZNvlRC1_Xc5NCW_Q5SU8gEz8IJ52UjdEzdk6utvx0C7hDwcWEyBCHZNd2gN9J7oTWz3cTobLJeRPtcemfOcWbR5aUNFzjkgkWNs0Ion7f26CFvFF8BTayA2zAbAbr6zVpo_wKFgoLFvhxUzHHZpY_IQJrj7Q4SIxiA">
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+<span class="en-text">Rahul Deshmukh</span>
+<span class="mr-text font-devanagari-headline text-devanagari-headline">राहुल देशमुख</span>
+</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="location_on">location_on</span>
+<span class="en-text">120m away</span>
+<span class="mr-text font-devanagari-body text-[14px]">१२० मी दूर</span>
+</p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle">check_circle</span>
+<span class="font-label-sm text-label-sm en-text">Within Zone</span>
+<span class="font-label-sm text-label-sm mr-text font-devanagari-body text-[12px]">झोनमध्ये</span>
+</div>
+</div>
+</div>
+<!-- Expanded Details -->
+<div class="member-card-expanded">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface p-3 rounded-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant en-text">Blood Group</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mr-text font-devanagari-body text-[12px]">रक्तगट</p>
+<p class="font-body-md text-body-md text-error font-bold mt-1">AB-</p>
+</div>
+<div class="bg-surface p-3 rounded-lg">
+<p class="font-label-sm text-label-sm text-on-surface-variant en-text">Emergency Contact</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mr-text font-devanagari-body text-[12px]">आणीबाणी संपर्क</p>
+<p class="font-body-md text-body-md text-on-surface mt-1">+91 99887 76655</p>
+</div>
+<div class="bg-surface p-3 rounded-lg col-span-2">
+<p class="font-label-sm text-label-sm text-on-surface-variant en-text">Medical Conditions</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mr-text font-devanagari-body text-[12px]">वैद्यकीय स्थिती</p>
+<p class="font-body-md text-body-md text-on-surface mt-1">
+<span class="en-text">None</span>
+<span class="mr-text font-devanagari-body text-devanagari-body">काहीही नाही</span>
+</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Voice Search FAB -->
+<button class="fixed bottom-24 right-margin-mobile w-[56px] h-[56px] bg-emergency-red text-on-error rounded-full flex items-center justify-center card-shadow z-40 active:scale-95 transition-transform hover:opacity-90">
+<span class="material-symbols-outlined text-[28px]" data-icon="mic">mic</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-4 left-0 right-0 z-50 flex justify-around items-center px-4 py-2 max-w-md mx-auto rounded-full mx-container-padding mb-base shadow-[0px_4px_20px_rgba(26,26,26,0.08)] bg-surface-container-lowest/90 backdrop-blur-md">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity min-w-[48px] min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity min-w-[48px] min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-sm text-label-sm mt-1">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity min-w-[48px] min-h-[48px]" href="#">
+<span class="material-symbols-outlined text-emergency-red" data-icon="emergency">emergency</span>
+<span class="font-label-sm text-label-sm mt-1 text-emergency-red">SOS</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary-fixed rounded-full px-4 py-1 Active: scale-90 duration-200 transition-transform min-w-[48px] min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-sm text-label-sm mt-1">Dindi</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:opacity-80 transition-opacity min-w-[48px] min-h-[48px]" href="#">
+<span class="material-symbols-outlined" data-icon="person_search">person_search</span>
+<span class="font-label-sm text-label-sm mt-1">Lost</span>
+</a>
+</nav>
+<!-- Top Navigation for Web (Hidden on Mobile) -->
+<nav class="hidden md:flex fixed top-0 right-margin-desktop h-16 items-center gap-6 z-50">
+<a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors" href="#">Map</a>
+<a class="text-primary font-bold font-label-lg text-label-lg" href="#">Dindi</a>
+<a class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-colors" href="#">Lost</a>
+<a class="text-emergency-red font-label-lg text-label-lg font-bold flex items-center gap-1 hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="emergency">emergency</span>
+            SOS
+        </a>
+</nav>
+<script>
+        // Language Toggle Logic
+        const langToggle = document.getElementById('langToggle');
+        const body = document.body;
+        
+        langToggle.addEventListener('click', () => {
+            if (body.classList.contains('lang-en')) {
+                body.classList.remove('lang-en');
+                body.classList.add('lang-marathi');
+                langToggle.textContent = 'मराठी | EN';
+            } else {
+                body.classList.remove('lang-marathi');
+                body.classList.add('lang-en');
+                langToggle.textContent = 'EN | मराठी';
+            }
+        });
+    </script>
+
+
+</body></html>

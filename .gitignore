@@ -46,3 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# macOS
+.DS_Store
+**/.DS_Store

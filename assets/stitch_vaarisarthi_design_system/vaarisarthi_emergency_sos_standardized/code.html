@@ -1,0 +1,261 @@
+<!DOCTYPE html><html class="light" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport">
+<title>VaariSarthi - SOS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Serif+Devanagari:wght@400;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#dfd9d1",
+                        "on-background": "#1d1b16",
+                        "on-tertiary-fixed-variant": "#004d64",
+                        "on-secondary-fixed": "#002111",
+                        "background": "#fff9ef",
+                        "surface-variant": "#e7e2d9",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#001f2a",
+                        "primary-container": "#b65b14",
+                        "surface-container-high": "#ede7de",
+                        "surface-container-highest": "#e7e2d9",
+                        "on-primary-fixed": "#321300",
+                        "emergency-red": "#BA1A1A",
+                        "on-surface": "#1d1b16",
+                        "surface": "#fff9ef",
+                        "surface-white": "#FFFFFF",
+                        "secondary-fixed": "#aef1c6",
+                        "surface-bright": "#fff9ef",
+                        "on-primary-fixed-variant": "#743500",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed-variant": "#0a5132",
+                        "surface-tint": "#984700",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#bee9ff",
+                        "on-secondary-container": "#2f6e4c",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#32302a",
+                        "on-tertiary-container": "#fbfdff",
+                        "primary-fixed-dim": "#ffb68a",
+                        "outline": "#887366",
+                        "surface-container": "#f3ede4",
+                        "outline-variant": "#dcc1b3",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#93d5ab",
+                        "primary": "#954500",
+                        "tertiary": "#006481",
+                        "secondary": "#2a6a48",
+                        "primary-fixed": "#ffdbc8",
+                        "surface-container-low": "#f9f3ea",
+                        "tertiary-container": "#007ea2",
+                        "tertiary-fixed-dim": "#69d3ff",
+                        "secondary-container": "#acefc3",
+                        "inverse-on-surface": "#f6f0e7",
+                        "on-surface-variant": "#554338",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#ffb68a",
+                        "on-primary-container": "#fffbff",
+                        "alert-gold": "#785600"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "section-gap": "32px",
+                        "margin-mobile": "20px",
+                        "base": "8px",
+                        "touch-target-min": "48px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "devanagari-body": ["Noto Serif Devanagari"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "devanagari-headline": ["Noto Serif Devanagari"],
+                        "label-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "devanagari-body": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "devanagari-headline": ["22px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .pulse-effect {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.7);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 40px rgba(186, 26, 26, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(186, 26, 26, 0);
+            }
+        }
+        .sos-button-glow {
+            box-shadow: inset 0px -4px 10px rgba(0,0,0,0.3), 0px 10px 25px rgba(186, 26, 26, 0.4);
+        }
+        .sos-button-active {
+            transform: scale(0.95);
+            box-shadow: inset 0px 4px 10px rgba(0,0,0,0.3), 0px 2px 5px rgba(186, 26, 26, 0.4);
+        }
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md overflow-hidden overscroll-none">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface dark:bg-surface-dim shadow-sm z-40">
+<div class="flex items-center justify-between px-margin-mobile py-4 w-full h-16">
+<button aria-label="Menu" class="flex items-center justify-center min-w-[48px] min-h-[48px] active:scale-95 transition-transform text-primary dark:text-primary-fixed-dim">
+<img alt="Brand Logo" class="h-16 w-16 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALfOmoxEmLUl2gunf7L6XoZ6IhNUr7utHx8q6_jz_WOYcqawYTwFeSBeGYgFhzipudOJ6xCgX-D6SSowXJJwt3AQFI7wgmdHPOlh5qzPnG-e_djALrmchmy6-qG1hmMck7K2umE4PiWD6nRYmSQVyGAetCZXiZq_trfL3QinaVRjpsnW9p0DtQSerthvM5crW2nYlToGa2CgAqBHGhRmW-hToc2l9oHsBx0G6wuP-L41_e9YRmnmd-jeOT22UjDWwl1g">
+</button>
+<!-- Language Toggle Action -->
+<button aria-label="Toggle Language" class="flex items-center gap-2 px-3 py-2 bg-surface-container-high rounded-full hover:opacity-80 transition-opacity active:scale-95 min-h-[48px]">
+<span class="material-symbols-outlined text-primary">language</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant font-medium">EN | मराठी</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col items-center justify-center px-margin-mobile pb-[120px] pt-4 relative">
+<!-- Central Hero SOS Button -->
+<div class="relative w-64 h-64 flex items-center justify-center mb-10">
+<!-- Pulsing Rings -->
+<div class="absolute inset-0 bg-error/20 rounded-full pulse-effect"></div>
+<div class="absolute inset-4 bg-error/40 rounded-full pulse-effect" style="animation-delay: -0.5s;"></div>
+<!-- Main Button -->
+<button aria-label="Trigger SOS Emergency" class="relative z-10 w-48 h-48 bg-emergency-red rounded-full flex flex-col items-center justify-center sos-button-glow transition-all duration-200 active:sos-button-active touch-manipulation cursor-pointer" id="sosBtn">
+<span class="material-symbols-outlined text-on-error text-[120px] mb-2" style="font-variation-settings: &quot;FILL&quot; 1;">emergency</span>
+<span class="font-headline-lg text-headline-lg text-on-error font-extrabold tracking-widest">SOS</span>
+</button>
+</div>
+<!-- Secondary Actions -->
+<div class="w-full flex flex-col gap-4 mt-section-gap">
+<button class="w-full min-h-[56px] flex items-center justify-start gap-4 px-6 py-4 bg-surface-white rounded-xl shadow-sm hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">group</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Call Dindi Leader</span>
+</button>
+<button class="w-full min-h-[56px] flex items-center justify-start gap-4 px-6 py-4 bg-surface-white rounded-xl shadow-sm hover:bg-surface-container-high transition-colors active:scale-95">
+<span class="material-symbols-outlined text-error text-2xl" style="font-variation-settings: 'FILL' 1;">local_hospital</span>
+<div class="flex flex-col items-start">
+<span class="font-headline-sm text-headline-sm text-on-surface">Call Nearby Help</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Police / Medical</span>
+</div>
+</button>
+</div>
+<!-- Status Area (Hidden by default, shown via JS) -->
+<div class="absolute bottom-24 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-sm bg-error-container text-on-error-container px-6 py-4 rounded-xl shadow-lg border border-error/20 flex-row items-center gap-4 transition-all duration-300 transform translate-y-0 opacity-100" id="statusArea">
+<span class="material-symbols-outlined animate-spin">sync</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm font-bold">Emergency Activated</span>
+<span class="font-body-sm text-body-sm">Help is on the way. Stay calm.</span>
+</div>
+</div>
+</main>
+<!-- Voice Assistant FAB -->
+<button aria-label="Voice Assistant" class="fixed bottom-24 right-4 z-40 w-14 h-14 bg-error text-on-error rounded-full flex items-center justify-center shadow-lg active:scale-90 transition-transform hover:opacity-90">
+<span class="material-symbols-outlined text-3xl">mic</span>
+</button>
+<!-- BottomNavBar (Hidden on md and up) -->
+<nav class="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex justify-around items-center h-16 w-[calc(100%-40px)] max-w-sm px-2 bg-surface-white/80 dark:bg-inverse-surface/90 backdrop-blur-md rounded-full shadow-lg"><!-- Home Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform w-14 h-14 rounded-full" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<!-- Map Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform w-14 h-14 rounded-full" href="#">
+<span class="material-symbols-outlined mb-1">map</span>
+<span class="font-label-sm text-label-sm">Map</span>
+</a>
+<!-- SOS Active -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim bg-secondary-container/30 rounded-full w-16 h-14 transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: &quot;FILL&quot; 1;">emergency</span>
+<span class="font-label-sm text-label-sm font-bold">SOS</span>
+</a>
+<!-- Dindi Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform w-14 h-14 rounded-full" href="#">
+<span class="material-symbols-outlined mb-1">group</span>
+<span class="font-label-sm text-label-sm">Dindi</span>
+</a>
+<!-- Lost Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform w-14 h-14 rounded-full" href="#">
+<span class="material-symbols-outlined mb-1">person_search</span>
+<span class="font-label-sm text-label-sm">Lost</span>
+</a></nav>
+<!-- Desktop Navigation (Hidden on mobile) -->
+<nav class="hidden md:flex fixed top-0 right-margin-desktop h-16 items-center gap-6 z-50">
+<a class="text-on-surface-variant hover:text-primary font-body-md transition-colors" href="#">Home</a>
+<a class="text-on-surface-variant hover:text-primary font-body-md transition-colors" href="#">Map</a>
+<a class="text-primary font-bold font-body-md bg-secondary-container/30 px-4 py-1 rounded-full flex items-center gap-1" href="#"><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">emergency</span>SOS</a>
+<a class="text-on-surface-variant hover:text-primary font-body-md transition-colors" href="#">Dindi</a>
+<a class="text-on-surface-variant hover:text-primary font-body-md transition-colors" href="#">Lost</a>
+</nav>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sosBtn = document.getElementById('sosBtn');
+            const statusArea = document.getElementById('statusArea');
+
+            sosBtn.addEventListener('click', () => {
+                // Add active visual state explicitly for JS
+                sosBtn.classList.add('sos-button-active');
+                
+                // Vibrate if supported (simulated accessibility feature)
+                if (navigator.vibrate) {
+                    navigator.vibrate([200, 100, 200, 100, 200]);
+                }
+
+                // Show status area
+                statusArea.classList.remove('hidden');
+                // Small delay to allow display:block to apply before animating opacity/transform
+                setTimeout(() => {
+                    statusArea.classList.remove('translate-y-10', 'opacity-0');
+                    statusArea.classList.add('translate-y-0', 'opacity-100');
+                }, 50);
+
+                // Reset button state after a moment
+                setTimeout(() => {
+                    sosBtn.classList.remove('sos-button-active');
+                }, 300);
+            });
+        });
+    </script>
+
+
+
+
+</body></html>

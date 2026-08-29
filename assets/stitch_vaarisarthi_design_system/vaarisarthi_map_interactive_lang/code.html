@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VaariSarthi - Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&amp;family=Quicksand:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#ede7de",
+                        "outline-variant": "#dcc1b3",
+                        "tertiary": "#785600",
+                        "on-tertiary-fixed": "#271900",
+                        "tertiary-fixed-dim": "#f7bd48",
+                        "primary-container": "#b65b14",
+                        "surface-tint": "#984700",
+                        "secondary-fixed": "#aff1c6",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#aceec4",
+                        "surface-bright": "#fff9ef",
+                        "on-secondary-container": "#2f6e4c",
+                        "on-primary-fixed": "#321300",
+                        "surface-container-low": "#f9f3ea",
+                        "on-primary-container": "#fffbff",
+                        "inverse-on-surface": "#f6f0e7",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#002111",
+                        "on-surface-variant": "#554338",
+                        "surface-dim": "#dfd9d1",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#fffbff",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#1d1b16",
+                        "on-primary-fixed-variant": "#743500",
+                        "primary-fixed-dim": "#ffb68a",
+                        "inverse-surface": "#32302a",
+                        "secondary": "#2a6a48",
+                        "surface-container-highest": "#e7e2d9",
+                        "surface": "#fff9ef",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#93d5ac",
+                        "on-primary": "#ffffff",
+                        "primary": "#954500",
+                        "on-surface": "#1d1b16",
+                        "tertiary-container": "#986d00",
+                        "error": "#ba1a1a",
+                        "inverse-primary": "#ffb68a",
+                        "surface-container": "#f3ede4",
+                        "surface-variant": "#e7e2d9",
+                        "primary-fixed": "#ffdbc8",
+                        "tertiary-fixed": "#ffdea6",
+                        "background": "#fff9ef",
+                        "on-tertiary-fixed-variant": "#5d4200",
+                        "outline": "#887366",
+                        "on-secondary-fixed-variant": "#0a5132"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "element-gap": "16px",
+                        "gutter": "16px",
+                        "section-margin": "32px",
+                        "container-padding": "20px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Be Vietnam Pro"],
+                        "headline-lg-mobile": ["Quicksand"],
+                        "label-sm": ["Be Vietnam Pro"],
+                        "headline-md": ["Quicksand"],
+                        "label-lg": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "headline-lg": ["Quicksand"],
+                        "headline-sm": ["Quicksand"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #fff9ef; } /* Fallback matching 'surface' */
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 bg-surface shadow-sm h-16 flex justify-between items-center px-container-padding">
+<div class="flex items-center gap-2">
+<img alt="VaariSarthi Logo" class="h-12 w-12 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE4Qx8OquyLE5Nq4B8Msb1OoW3025OMmkOYZBkUQPGmh0cORC7kvLVUUhual4a_oq7FbOQDsrN4y6OBq2lO24aMchX1-vfbArs9m0FsrwkF-sU0W2muPtwJdDdhaVn5IDSu3LNCNb0U7jv51iFv4gNzGFVhojTpuV96VqtcBp1z66nx4vuBLsTJwWSh_0F75jAxiejKjmZJOXuMyYwJ-twfJKybPkf6pbqhYj7lLX0Bg62wcBe7jvOshrx3q1-Sb7b4Q"/>
+</div>
+<div>
+<span class="font-label-lg text-label-lg text-on-surface-variant bg-surface-container px-3 py-1.5 rounded-full cursor-pointer hover:bg-surface-container-high transition-colors" id="lang-toggle"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-sm">language</span><span id="lang-label">EN</span></div></span>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-[120px] px-container-padding flex flex-col gap-element-gap">
+<!-- Page Header -->
+<section class="mt-4">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-background mb-1" id="title-route">Route &amp; Facilities</h1>
+<p class="font-body-md text-body-md text-outline" id="subtitle-leg">Current Leg: Walha to Lonand</p>
+</section>
+<!-- Interactive Map Card -->
+<section class="bg-surface-container-lowest rounded-lg shadow-[0px_4px_20px_rgba(26,26,26,0.08)] overflow-hidden relative" style="height: 400px;">
+<!-- Placeholder for map image -->
+<div class="bg-cover bg-center w-full h-full absolute inset-0 z-0" data-alt="A highly detailed, soft-tactile map illustration of a pilgrimage route in rural India, rendered in a warm color palette featuring cream, terracotta, and soft greens. The map shows a winding path with small topographical details, designed for a culturally warm, multi-generational mobile app interface in a light mode aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAaAQH_fvNVFAKK-TeLLLUIlEYn6TSgGpqk2PZjsm6wKu_7VTNIiBARJxkGim4QrNkDejJkozOyt8XZXHFNFPURLH--rWIte6Z-wU4Jl7w_wHacqgmiLCgxaTVqRCRJ6OlWg0BllmqYwOyIf93_m_FHMWbEkJ4UdkygvREBI2CkuKoRkAixqojrcWnIcXpROKE01kX_S9Pp5DO5izhfMPUV5qYEr8PeDFJzkJt1mJUh0YOaMXbdJycpSyS9AulUCGcFqg'); background-size: cover; background-position: center;"></div>
+<!-- Map Overlay UI -->
+<div class="absolute inset-0 z-10 pointer-events-none p-4">
+<!-- Example Safety Zone -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full border-2 border-secondary bg-secondary/20 flex items-center justify-center pointer-events-auto">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-sm" data-icon="group">group</span>
+</div>
+</div>
+<!-- Example Pinned Facilities -->
+<div class="absolute top-1/4 left-1/3 bg-blue-600 text-white p-2 rounded-full shadow-lg border-2 border-white pointer-events-auto cursor-pointer transform hover:scale-110 transition-transform"><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">water_drop</span></div>
+<div class="absolute bottom-1/3 right-1/4 bg-red-600 text-white p-2 rounded-full shadow-lg border-2 border-white pointer-events-auto cursor-pointer transform hover:scale-110 transition-transform"><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">medical_services</span></div>
+<div class="absolute top-1/3 right-1/3 bg-blue-800 text-white p-2 rounded-full shadow-lg border-2 border-white pointer-events-auto cursor-pointer transform hover:scale-110 transition-transform"><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">local_police</span></div></div>
+<!-- Map Controls -->
+<div class="absolute bottom-4 right-4 flex flex-col gap-2 z-20">
+<button class="w-10 h-10 bg-surface-container-lowest rounded-full shadow-md flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="my_location">my_location</span>
+</button>
+<button class="w-10 h-10 bg-surface-container-lowest rounded-full shadow-md flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<button class="w-10 h-10 bg-surface-container-lowest rounded-full shadow-md flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="remove">remove</span>
+</button>
+</div>
+</section>
+<!-- Facility Filters -->
+<section class="overflow-x-auto no-scrollbar -mx-container-padding px-container-padding py-2">
+<div class="flex gap-3 w-max">
+<button class="px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg shadow-sm whitespace-nowrap">All</button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high transition-colors whitespace-nowrap flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-blue-600" data-icon="water_drop">water_drop</span> Water
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high transition-colors whitespace-nowrap flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-red-600" data-icon="local_hospital">local_hospital</span> Medical
+                </button>
+<button class="px-4 py-2 rounded-full bg-surface-container text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high transition-colors whitespace-nowrap flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-blue-800" data-icon="local_police">local_police</span> Police
+                </button>
+</div>
+</section>
+<!-- Nearby Facilities List -->
+<section class="flex flex-col gap-3">
+<h2 class="font-headline-sm text-headline-sm text-on-background mb-2" id="title-nearby">Nearby Facilities</h2>
+<!-- List Item 1 -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-4 shadow-[0px_4px_20px_rgba(26,26,26,0.08)] flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">water_drop</span></div>
+<div class="flex-grow">
+<p class="font-label-lg text-label-lg text-on-background" id="facility-1-title">Wakhri Water Point</p>
+<p class="font-body-md text-sm text-outline" id="facility-1-desc">Open 24/7</p>
+</div>
+<div class="text-right flex-shrink-0">
+<p class="font-label-lg text-label-lg text-primary">200m</p>
+<button class="text-xs text-primary font-medium underline mt-1">Navigate</button>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-4 shadow-[0px_4px_20px_rgba(26,26,26,0.08)] flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-red-100 text-red-700 flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span></div>
+<div class="flex-grow">
+<p class="font-label-lg text-label-lg text-on-background" id="facility-2-title">Lonand Med Camp</p>
+<p class="font-body-md text-sm text-outline">First Aid available</p>
+</div>
+<div class="text-right flex-shrink-0">
+<p class="font-label-lg text-label-lg text-primary">850m</p>
+<button class="text-xs text-primary font-medium underline mt-1">Navigate</button>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-4 shadow-[0px_4px_20px_rgba(26,26,26,0.08)] flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_police</span></div>
+<div class="flex-grow">
+<p class="font-label-lg text-label-lg text-on-background" id="facility-3-title">Police Help Desk</p>
+<p class="font-body-md text-sm text-outline">Lost &amp; Found</p>
+</div>
+<div class="text-right flex-shrink-0">
+<p class="font-label-lg text-label-lg text-primary">1.2km</p>
+<button class="text-xs text-primary font-medium underline mt-1">Navigate</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Floating Mic Button -->
+<div class="fixed bottom-24 right-container-padding z-40">
+<button class="w-14 h-14 bg-red-600 rounded-full shadow-lg flex items-center justify-center text-white hover:scale-105 transition-transform group relative"><div class="absolute inset-0 rounded-full border-2 border-white/30 group-hover:animate-ping opacity-0 group-hover:opacity-100"></div><span class="material-symbols-outlined text-3xl z-10">mic</span></button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-8 left-1/2 -translate-x-1/2 w-[calc(100%-40px)] max-w-md z-50 flex justify-around items-center py-2 px-4 bg-surface-container-lowest/90 dark:bg-surface-container-highest/90 backdrop-blur-md shadow-[0px_4px_20px_rgba(26,26,26,0.08)] rounded-full md:hidden">
+<!-- Home (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all w-16 h-14" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="font-label-sm text-label-sm" id="nav-home">Home</span>
+</a>
+<!-- Map (Active) -->
+<a class="flex flex-col items-center justify-center text-primary bg-primary-fixed rounded-full px-4 py-1 scale-95 transition-transform w-16 h-14" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="map" data-weight="fill" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="font-label-sm text-label-sm font-bold" id="nav-map">Map</span>
+</a>
+<!-- SOS (Inactive/Special) -->
+<a class="flex flex-col items-center justify-center text-on-error-container hover:bg-surface-container-high rounded-full transition-all w-16 h-14 relative" href="#">
+<div class="absolute inset-0 bg-error-container/20 rounded-full -z-10"></div>
+<span class="material-symbols-outlined mb-1 text-on-error-container text-2xl" data-icon="emergency">emergency</span>
+<span class="font-label-sm text-label-sm font-bold" id="nav-sos">SOS</span>
+</a>
+<!-- Dindi (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all w-16 h-14" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="groups">groups</span>
+<span class="font-label-sm text-label-sm" id="nav-dindi">Dindi</span>
+</a>
+<!-- Lost (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all w-16 h-14" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person_search">person_search</span>
+<span class="font-label-sm text-label-sm" id="nav-lost">Lost</span>
+</a>
+</nav>
+<script>
+    const translations = {
+        en: {
+            langLabel: "EN",
+            routeTitle: "Route & Facilities",
+            legSubtitle: "Current Leg: Walha to Lonand",
+            nearbyTitle: "Nearby Facilities",
+            fac1Title: "Wakhri Water Point",
+            fac1Desc: "Open 24/7",
+            fac2Title: "Lonand Med Camp",
+            fac3Title: "Police Help Desk",
+            navHome: "Home",
+            navMap: "Map",
+            navSos: "SOS",
+            navDindi: "Dindi",
+            navLost: "Lost"
+        },
+        mr: {
+            langLabel: "मराठी",
+            routeTitle: "मार्ग आणि सोयीसुविधा",
+            legSubtitle: "सध्याचा टप्पा: वाल्हा ते लोणंद",
+            nearbyTitle: "जवळपासच्या सोयीसुविधा",
+            fac1Title: "वाखरी पाण्याचे ठिकाण",
+            fac1Desc: "२४/७ उघडे",
+            fac2Title: "लोणंद वैद्यकीय शिबिर",
+            fac3Title: "पोलीस मदत केंद्र",
+            navHome: "मुख्य",
+            navMap: "नकाशा",
+            navSos: "मदत",
+            navDindi: "दिंडी",
+            navLost: "हरवले"
+        }
+    };
+    let currentLang = 'en';
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+        currentLang = currentLang === 'en' ? 'mr' : 'en';
+        const t = translations[currentLang];
+        document.getElementById('lang-label').innerText = t.langLabel;
+        document.getElementById('title-route').innerText = t.routeTitle;
+        document.getElementById('subtitle-leg').innerText = t.legSubtitle;
+        document.getElementById('title-nearby').innerText = t.nearbyTitle;
+        document.getElementById('facility-1-title').innerText = t.fac1Title;
+        document.getElementById('facility-1-desc').innerText = t.fac1Desc;
+        document.getElementById('facility-2-title').innerText = t.fac2Title;
+        document.getElementById('facility-3-title').innerText = t.fac3Title;
+        document.getElementById('nav-home').innerText = t.navHome;
+        document.getElementById('nav-map').innerText = t.navMap;
+        document.getElementById('nav-sos').innerText = t.navSos;
+        document.getElementById('nav-dindi').innerText = t.navDindi;
+        document.getElementById('nav-lost').innerText = t.navLost;
+    });
+</script>
+</body></html>
