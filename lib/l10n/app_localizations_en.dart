@@ -67,6 +67,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nearbyReports => 'Nearby Reports';
 
   @override
+  String get searchHint => 'Search by name, item, location...';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get noFilterResults => 'No reports match this filter';
+
+  @override
+  String get reportCTA => 'Create Report';
+
+  @override
+  String get voiceSearchComingSoon => 'Voice search is coming soon';
+
+  @override
+  String get viewDetails => 'View Details';
+
+  @override
+  String get markAsResolved => 'Mark as Resolved';
+
+  @override
+  String get reportResolvedSuccess => 'Report marked as resolved';
+
+  @override
+  String get contactInformation => 'Contact Information';
+
+  @override
+  String get noContactInfo => 'No contact information provided.';
+
+  @override
+  String get reporter => 'Reporter';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get reportDetails => 'Report Details';
+
+  @override
+  String get approximateTime => 'Approximate Time';
+
+  @override
+  String get reportedOn => 'Reported On';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
   String get lostPersonBadge => 'LOST PERSON';
 
   @override

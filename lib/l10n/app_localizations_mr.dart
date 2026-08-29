@@ -67,6 +67,63 @@ class AppLocalizationsMr extends AppLocalizations {
   String get nearbyReports => 'जवळपासच्या नोंदी';
 
   @override
+  String get searchHint => 'नाव, वस्तू किंवा ठिकाणानुसार शोधा...';
+
+  @override
+  String get search => 'शोधा';
+
+  @override
+  String get clear => 'साफ करा';
+
+  @override
+  String get noFilterResults => 'या फिल्टरनुसार कोणतीही नोंद आढळली नाही';
+
+  @override
+  String get reportCTA => 'तक्रार नोंदवा';
+
+  @override
+  String get voiceSearchComingSoon => 'व्हॉइस शोध लवकरच येत आहे';
+
+  @override
+  String get viewDetails => 'तपशील पहा';
+
+  @override
+  String get markAsResolved => 'निराकरण झाले म्हणून नोंदवा';
+
+  @override
+  String get reportResolvedSuccess => 'तक्रार निराकरण झाली म्हणून नोंदवली';
+
+  @override
+  String get contactInformation => 'संपर्क माहिती';
+
+  @override
+  String get noContactInfo => 'कोणतीही संपर्क माहिती उपलब्ध नाही.';
+
+  @override
+  String get reporter => 'नोंदणीकर्ता';
+
+  @override
+  String get phone => 'फोन';
+
+  @override
+  String get close => 'बंद करा';
+
+  @override
+  String get reportDetails => 'नोंदीचा तपशील';
+
+  @override
+  String get approximateTime => 'अंदाजे वेळ';
+
+  @override
+  String get reportedOn => 'नोंदणी तारीख';
+
+  @override
+  String get location => 'ठिकाण';
+
+  @override
+  String get retry => 'पुन्हा प्रयत्न करा';
+
+  @override
   String get lostPersonBadge => 'हरवलेली व्यक्ती';
 
   @override

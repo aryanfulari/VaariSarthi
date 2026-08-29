@@ -16,22 +16,57 @@ void main() {
 
       final reports = await repository.getReports();
       expect(reports.length, equals(8));
+      expect(repository.cachedReports.length, equals(8));
 
       // Verify seed reports content
       expect(reports.any((r) => r.title == 'Vithalrao Shinde, 72'), isTrue);
-      expect(reports.any((r) => r.title == 'Cloth Bag with Belongings'), isTrue);
+      expect(
+          reports.any((r) => r.title == 'Cloth Bag with Belongings'), isTrue);
       expect(reports.any((r) => r.title == 'Brown Leather Wallet'), isTrue);
-      expect(reports.any((r) => r.title == 'Unidentified elderly Warkari' && r.routeStop == RouteStop.lonand), isTrue);
-      expect(reports.any((r) => r.title == 'Unidentified young boy' && r.routeStop == RouteStop.walha), isTrue);
-      expect(reports.any((r) => r.title == 'सीता जाधव' && r.routeStop == RouteStop.phaltan), isTrue);
-      expect(reports.any((r) => r.title == 'Unidentified woman' && r.routeStop == RouteStop.wakhri), isTrue);
-      expect(reports.any((r) => r.title == 'Missing child near Saswad' && r.status == ReportStatus.resolved), isTrue);
+      expect(
+          reports.any((r) =>
+              r.title == 'Unidentified elderly Warkari' &&
+              r.routeStop == RouteStop.lonand),
+          isTrue);
+      expect(
+          reports.any((r) =>
+              r.title == 'Unidentified young boy' &&
+              r.routeStop == RouteStop.walha),
+          isTrue);
+      expect(
+          reports.any(
+              (r) => r.title == 'सीता जाधव' && r.routeStop == RouteStop.phaltan),
+          isTrue);
+      expect(
+          reports.any((r) =>
+              r.title == 'Unidentified woman' &&
+              r.routeStop == RouteStop.wakhri),
+          isTrue);
+      expect(
+          reports.any((r) =>
+              r.title == 'Missing child near Saswad' &&
+              r.status == ReportStatus.resolved),
+          isTrue);
 
       // Verify data is persisted in SharedPreferences
       final storedJson = prefs.getString(LocalLostFoundRepository.storageKey);
       expect(storedJson, isNotNull);
       final decoded = jsonDecode(storedJson!) as List<dynamic>;
       expect(decoded.length, equals(8));
+    });
+
+    test('cachedReports and refresh() work as expected', () async {
+      SharedPreferences.setMockInitialValues({});
+      final repository = LocalLostFoundRepository();
+
+      expect(repository.cachedReports, isEmpty);
+
+      var notifyCount = 0;
+      repository.addListener(() => notifyCount++);
+
+      await repository.refresh();
+      expect(repository.cachedReports.length, equals(8));
+      expect(notifyCount, equals(1));
     });
 
     test('Does not seed when storage already has reports', () async {
@@ -73,7 +108,8 @@ void main() {
       expect(nonExistent, isNull);
     });
 
-    test('addReport prepends report, persists and notifies listeners', () async {
+    test('addReport prepends report, persists and notifies listeners',
+        () async {
       SharedPreferences.setMockInitialValues({});
       final repository = LocalLostFoundRepository();
 
@@ -104,7 +140,8 @@ void main() {
       expect(reports.first.title, equals('Silver Water Bottle'));
     });
 
-    test('updateReport modifies report, persists and notifies listeners', () async {
+    test('updateReport modifies report, persists and notifies listeners',
+        () async {
       SharedPreferences.setMockInitialValues({});
       final repository = LocalLostFoundRepository();
 
@@ -124,11 +161,13 @@ void main() {
       expect(notifyCount, equals(1));
 
       final fetched = await repository.getReportById('1');
-      expect(fetched!.description, equals('Updated description: found cap nearby.'));
+      expect(fetched!.description,
+          equals('Updated description: found cap nearby.'));
       expect(fetched.locationNote, equals('Walha Medical Tent - Section B'));
     });
 
-    test('resolveReport marks status as resolved, updates timestamp and notifies', () async {
+    test('resolveReport marks status as resolved, updates timestamp and notifies',
+        () async {
       SharedPreferences.setMockInitialValues({});
       final repository = LocalLostFoundRepository();
 
@@ -146,7 +185,10 @@ void main() {
 
       final after = (await repository.getReportById('1'))!;
       expect(after.status, equals(ReportStatus.resolved));
-      expect(after.updatedAt.isAfter(before.updatedAt) || after.updatedAt == before.updatedAt, isTrue);
+      expect(
+          after.updatedAt.isAfter(before.updatedAt) ||
+              after.updatedAt == before.updatedAt,
+          isTrue);
     });
 
     test('Persists changes across a fresh repository instance', () async {

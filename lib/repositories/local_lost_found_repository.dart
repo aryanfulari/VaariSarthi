@@ -8,7 +8,7 @@ class LocalLostFoundRepository extends LostFoundRepository {
   static const String storageKey = 'vaarisarthi_lost_found_reports';
 
   SharedPreferences? _prefs;
-  List<LostFoundReport>? _reports;
+  List<LostFoundReport> _reports = [];
   bool _initialized = false;
 
   LocalLostFoundRepository({SharedPreferences? preferences})
@@ -20,7 +20,8 @@ class LocalLostFoundRepository extends LostFoundRepository {
       type: ReportType.lostPerson,
       status: ReportStatus.open,
       title: 'Vithalrao Shinde, 72',
-      description: 'Wearing white kurta, black cap. Last seen near the main medical tent.',
+      description:
+          'Wearing white kurta, black cap. Last seen near the main medical tent.',
       routeStop: RouteStop.walha,
       locationNote: 'Near Walha Medical Tent',
       approximateTime: DateTime(2026, 6, 20, 10, 0),
@@ -38,7 +39,8 @@ class LocalLostFoundRepository extends LostFoundRepository {
       type: ReportType.foundItem,
       status: ReportStatus.open,
       title: 'Cloth Bag with Belongings',
-      description: 'Found a small saffron cloth bag containing a steel water bottle...',
+      description:
+          'Found a small saffron cloth bag containing a steel water bottle and some medicines.',
       routeStop: RouteStop.saswad,
       locationNote: 'Left at Camp 4 Desk',
       approximateTime: DateTime(2026, 6, 20, 8, 30),
@@ -56,7 +58,8 @@ class LocalLostFoundRepository extends LostFoundRepository {
       type: ReportType.lostItem,
       status: ReportStatus.open,
       title: 'Brown Leather Wallet',
-      description: 'Lost my wallet containing ID cards and some cash somewhere during the morning walk.',
+      description:
+          'Lost my wallet containing ID cards and some cash somewhere during the morning walk.',
       routeStop: RouteStop.saswad,
       locationNote: 'Between Saswad and Jejuri',
       approximateTime: DateTime(2026, 6, 20, 5, 30),
@@ -74,7 +77,8 @@ class LocalLostFoundRepository extends LostFoundRepository {
       type: ReportType.foundPerson,
       status: ReportStatus.open,
       title: 'Unidentified elderly Warkari',
-      description: 'Elderly man resting near the water point, unable to locate his Dindi group.',
+      description:
+          'Elderly man resting near the water point, unable to locate his Dindi group.',
       routeStop: RouteStop.lonand,
       locationNote: 'Near Lonand water station',
       approximateTime: DateTime(2026, 6, 20, 9, 15),
@@ -110,7 +114,8 @@ class LocalLostFoundRepository extends LostFoundRepository {
       type: ReportType.lostPerson,
       status: ReportStatus.open,
       title: 'सीता जाधव',
-      description: 'वय ६५ वर्ष, हिरवी साडी, डाव्या हातावर गोंदण आहे. फलटण मुक्कामादरम्यान संपर्क तुटला.',
+      description:
+          'वय ६५ वर्ष, हिरवी साडी, डाव्या हातावर गोंदण आहे. फलटण मुक्कामादरम्यान संपर्क तुटला.',
       routeStop: RouteStop.phaltan,
       locationNote: 'Phaltan Mukam',
       approximateTime: DateTime(2026, 6, 20, 7, 0),
@@ -161,6 +166,9 @@ class LocalLostFoundRepository extends LostFoundRepository {
     ),
   ];
 
+  @override
+  List<LostFoundReport> get cachedReports => List.unmodifiable(_reports);
+
   Future<void> _ensureInitialized() async {
     if (_initialized) return;
     _prefs ??= await SharedPreferences.getInstance();
@@ -169,30 +177,43 @@ class LocalLostFoundRepository extends LostFoundRepository {
       _reports = List.of(initialSeedReports);
       await _persist();
     } else {
-      final List<dynamic> decoded = jsonDecode(jsonString) as List<dynamic>;
-      _reports = decoded
-          .map((item) => LostFoundReport.fromJson(item as Map<String, dynamic>))
-          .toList();
+      try {
+        final List<dynamic> decoded = jsonDecode(jsonString) as List<dynamic>;
+        _reports = decoded
+            .map((item) =>
+                LostFoundReport.fromJson(item as Map<String, dynamic>))
+            .toList();
+      } catch (e) {
+        _reports = List.of(initialSeedReports);
+        await _persist();
+      }
     }
     _initialized = true;
   }
 
   Future<void> _persist() async {
-    if (_reports == null) return;
-    final jsonString = jsonEncode(_reports!.map((r) => r.toJson()).toList());
+    final jsonString = jsonEncode(_reports.map((r) => r.toJson()).toList());
     await _prefs!.setString(storageKey, jsonString);
+  }
+
+  @override
+  Future<void> refresh() async {
+    _initialized = false;
+    await _ensureInitialized();
+    notifyListeners();
   }
 
   @override
   Future<List<LostFoundReport>> getReports() async {
     await _ensureInitialized();
-    return List.unmodifiable(_reports!);
+    notifyListeners();
+    return cachedReports;
   }
 
   @override
   Future<LostFoundReport?> getReportById(String id) async {
     await _ensureInitialized();
-    for (final report in _reports!) {
+    for (final report in _reports) {
       if (report.id == id) {
         return report;
       }
@@ -203,7 +224,7 @@ class LocalLostFoundRepository extends LostFoundRepository {
   @override
   Future<void> addReport(LostFoundReport report) async {
     await _ensureInitialized();
-    _reports!.insert(0, report);
+    _reports.insert(0, report);
     await _persist();
     notifyListeners();
   }
@@ -211,9 +232,9 @@ class LocalLostFoundRepository extends LostFoundRepository {
   @override
   Future<void> updateReport(LostFoundReport report) async {
     await _ensureInitialized();
-    final index = _reports!.indexWhere((r) => r.id == report.id);
+    final index = _reports.indexWhere((r) => r.id == report.id);
     if (index != -1) {
-      _reports![index] = report;
+      _reports[index] = report;
       await _persist();
       notifyListeners();
     }
@@ -222,10 +243,10 @@ class LocalLostFoundRepository extends LostFoundRepository {
   @override
   Future<void> resolveReport(String id) async {
     await _ensureInitialized();
-    final index = _reports!.indexWhere((r) => r.id == id);
+    final index = _reports.indexWhere((r) => r.id == id);
     if (index != -1) {
-      final existing = _reports![index];
-      _reports![index] = existing.copyWith(
+      final existing = _reports[index];
+      _reports[index] = existing.copyWith(
         status: ReportStatus.resolved,
         updatedAt: DateTime.now(),
       );

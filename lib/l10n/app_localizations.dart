@@ -212,6 +212,120 @@ abstract class AppLocalizations {
   /// **'Nearby Reports'**
   String get nearbyReports;
 
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name, item, location...'**
+  String get searchHint;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @noFilterResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports match this filter'**
+  String get noFilterResults;
+
+  /// No description provided for @reportCTA.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Report'**
+  String get reportCTA;
+
+  /// No description provided for @voiceSearchComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice search is coming soon'**
+  String get voiceSearchComingSoon;
+
+  /// No description provided for @viewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View Details'**
+  String get viewDetails;
+
+  /// No description provided for @markAsResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as Resolved'**
+  String get markAsResolved;
+
+  /// No description provided for @reportResolvedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Report marked as resolved'**
+  String get reportResolvedSuccess;
+
+  /// No description provided for @contactInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Information'**
+  String get contactInformation;
+
+  /// No description provided for @noContactInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'No contact information provided.'**
+  String get noContactInfo;
+
+  /// No description provided for @reporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Reporter'**
+  String get reporter;
+
+  /// No description provided for @phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get phone;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @reportDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Report Details'**
+  String get reportDetails;
+
+  /// No description provided for @approximateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate Time'**
+  String get approximateTime;
+
+  /// No description provided for @reportedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported On'**
+  String get reportedOn;
+
+  /// No description provided for @location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
   /// No description provided for @lostPersonBadge.
   ///
   /// In en, this message translates to:
