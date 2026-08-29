@@ -67,6 +67,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get nearbyReports => 'जवळपासच्या नोंदी';
 
   @override
+  String get noReportsYet => 'अद्याप कोणतीही नोंद नाही';
+
+  @override
   String get searchHint => 'नाव, वस्तू किंवा ठिकाणानुसार शोधा...';
 
   @override
@@ -122,6 +125,12 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get retry => 'पुन्हा प्रयत्न करा';
+
+  @override
+  String get lost => 'हरवले';
+
+  @override
+  String get found => 'सापडले';
 
   @override
   String get lostPersonBadge => 'हरवलेली व्यक्ती';

@@ -21,6 +21,7 @@
   "recentReports": "Recent Reports",
   "possibleMatches": "Possible Matches",
   "nearbyReports": "Nearby Reports",
+  "noReportsYet": "No reports yet",
 
   "searchHint": "Search by name, item, location...",
   "search": "Search",
@@ -42,6 +43,8 @@
   "location": "Location",
   "retry": "Retry",
 
+  "lost": "LOST",
+  "found": "FOUND",
   "lostPersonBadge": "LOST PERSON",
   "lostItemBadge": "LOST ITEM",
   "foundPersonBadge": "FOUND PERSON",

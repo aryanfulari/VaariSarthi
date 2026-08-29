@@ -212,6 +212,12 @@ abstract class AppLocalizations {
   /// **'Nearby Reports'**
   String get nearbyReports;
 
+  /// No description provided for @noReportsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports yet'**
+  String get noReportsYet;
+
   /// No description provided for @searchHint.
   ///
   /// In en, this message translates to:
@@ -325,6 +331,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get retry;
+
+  /// No description provided for @lost.
+  ///
+  /// In en, this message translates to:
+  /// **'LOST'**
+  String get lost;
+
+  /// No description provided for @found.
+  ///
+  /// In en, this message translates to:
+  /// **'FOUND'**
+  String get found;
 
   /// No description provided for @lostPersonBadge.
   ///

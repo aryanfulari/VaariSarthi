@@ -20,6 +20,7 @@
   "recentReports": "अलीकडील नोंदी",
   "possibleMatches": "संभाव्य जुळण्या",
   "nearbyReports": "जवळपासच्या नोंदी",
+  "noReportsYet": "अद्याप कोणतीही नोंद नाही",
 
   "searchHint": "नाव, वस्तू किंवा ठिकाणानुसार शोधा...",
   "search": "शोधा",
@@ -41,6 +42,8 @@
   "location": "ठिकाण",
   "retry": "पुन्हा प्रयत्न करा",
 
+  "lost": "हरवले",
+  "found": "सापडले",
   "lostPersonBadge": "हरवलेली व्यक्ती",
   "lostItemBadge": "हरवलेली वस्तू",
   "foundPersonBadge": "सापडलेली व्यक्ती",

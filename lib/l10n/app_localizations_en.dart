@@ -67,6 +67,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nearbyReports => 'Nearby Reports';
 
   @override
+  String get noReportsYet => 'No reports yet';
+
+  @override
   String get searchHint => 'Search by name, item, location...';
 
   @override
@@ -122,6 +125,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Retry';
+
+  @override
+  String get lost => 'LOST';
+
+  @override
+  String get found => 'FOUND';
 
   @override
   String get lostPersonBadge => 'LOST PERSON';

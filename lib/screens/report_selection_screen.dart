@@ -1,15 +1,60 @@
 import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
+import '../models/lost_found_item.dart';
+import '../repositories/lost_found_repository.dart';
 import '../utils/app_theme.dart';
+import '../widgets/lost_found_scope.dart';
+import '../widgets/recent_report_row.dart';
 import 'report_item_screen.dart';
 import 'report_person_screen.dart';
 
-class ReportSelectionScreen extends StatelessWidget {
+class ReportSelectionScreen extends StatefulWidget {
   const ReportSelectionScreen({super.key});
+
+  @override
+  State<ReportSelectionScreen> createState() => _ReportSelectionScreenState();
+}
+
+class _ReportSelectionScreenState extends State<ReportSelectionScreen> {
+  bool _isLoading = false;
+  String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _loadInitialData();
+    });
+  }
+
+  Future<void> _loadInitialData() async {
+    final repo = LostFoundScope.maybeOf(context);
+    if (repo == null) return;
+    if (repo.cachedReports.isEmpty) {
+      setState(() {
+        _isLoading = true;
+        _errorMessage = null;
+      });
+      try {
+        await repo.getReports();
+      } catch (e) {
+        setState(() {
+          _errorMessage = e.toString();
+        });
+      } finally {
+        if (mounted) {
+          setState(() {
+            _isLoading = false;
+          });
+        }
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final repo = LostFoundScope.maybeOf(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -34,8 +79,10 @@ class ReportSelectionScreen extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               l10n.reportSelectionSubtitle,
-              style:
-                  Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16),
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(fontSize: 16),
             ),
             const SizedBox(height: 32),
             _buildOptionCard(
@@ -69,21 +116,77 @@ class ReportSelectionScreen extends StatelessWidget {
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 16),
-            _buildRecentReportItem(
-              l10n.foundPersonBadge,
-              l10n.stopLonand,
-              'Unidentified elderly Warkari',
-              l10n.timeFewHoursAgo,
-            ),
-            _buildRecentReportItem(
-              l10n.foundPersonBadge,
-              l10n.stopWalha,
-              'Unidentified young boy',
-              l10n.timeWithinHour,
-            ),
+            if (repo != null)
+              ListenableBuilder(
+                listenable: repo,
+                builder: (context, _) {
+                  return _buildRecentReportsList(context, repo, l10n);
+                },
+              )
+            else
+              Center(
+                child: Text(
+                  l10n.errorGeneric,
+                  style: const TextStyle(color: AppTheme.textSecondary),
+                ),
+              ),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _buildRecentReportsList(
+    BuildContext context,
+    LostFoundRepository repo,
+    AppLocalizations l10n,
+  ) {
+    if (_isLoading && repo.cachedReports.isEmpty) {
+      return const Center(
+        child: Padding(
+          padding: EdgeInsets.all(24.0),
+          child: CircularProgressIndicator(color: AppTheme.primaryColor),
+        ),
+      );
+    }
+
+    if (_errorMessage != null && repo.cachedReports.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 16.0),
+        child: Text(
+          l10n.errorGeneric,
+          style: const TextStyle(color: AppTheme.textSecondary),
+        ),
+      );
+    }
+
+    final allReports = repo.cachedReports;
+    if (allReports.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 16.0),
+        child: Text(
+          l10n.noReportsYet,
+          style: const TextStyle(
+            color: AppTheme.textSecondary,
+            fontSize: 14,
+            fontStyle: FontStyle.italic,
+          ),
+        ),
+      );
+    }
+
+    final recentReports = (List<LostFoundReport>.from(allReports)
+          ..sort((a, b) => b.createdAt.compareTo(a.createdAt)))
+        .take(5)
+        .toList();
+
+    return Column(
+      children: recentReports
+          .map((report) => RecentReportRow(
+                key: ValueKey(report.id),
+                report: report,
+              ))
+          .toList(),
     );
   }
 
@@ -94,6 +197,9 @@ class ReportSelectionScreen extends StatelessWidget {
     required VoidCallback onTap,
   }) {
     return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(16),
@@ -122,55 +228,6 @@ class ReportSelectionScreen extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _buildRecentReportItem(
-      String type, String location, String title, String time) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12.0),
-      child: Row(
-        children: [
-          CircleAvatar(
-            backgroundColor: Colors.grey[200],
-            child: const Icon(Icons.person, color: Colors.grey),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Text(
-                      type,
-                      style: const TextStyle(
-                          color: Colors.teal,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12),
-                    ),
-                    const Text(' • ', style: TextStyle(color: Colors.grey)),
-                    Text(
-                      location,
-                      style: const TextStyle(color: Colors.grey, fontSize: 12),
-                    ),
-                  ],
-                ),
-                Text(
-                  title,
-                  style:
-                      const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                ),
-                Text(
-                  time,
-                  style: const TextStyle(color: Colors.grey, fontSize: 12),
-                ),
-              ],
-            ),
-          ),
-          const Icon(Icons.chevron_right, color: Colors.grey),
-        ],
       ),
     );
   }
