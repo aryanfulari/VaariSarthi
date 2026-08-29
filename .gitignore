@@ -50,3 +50,6 @@ app.*.map.json
 # macOS
 .DS_Store
 **/.DS_Store
+
+# Specs
+T1_SPEC.md
