@@ -1,17 +1,65 @@
 import 'package:flutter/material.dart';
 
 class VsColors {
-  static const cream = Color(0xFFFFF9EF); // background, low glare outdoors
-  static const surfaceWhite = Color(0xFFFFFFFF); // cards
-  static const terracotta = Color(0xFF954500); // primary
-  static const forestGreen = Color(0xFF2A6A48); // within zone
+  static const Color onSecondaryContainer = Color(0xFF2F6E4C);
+  static const Color primary = Color(0xFF954500);
+  static const Color tertiaryFixedDim = Color(0xFF69D3FF);
+  static const Color alertGold = Color(0xFF785600);
+  static const Color onBackground = Color(0xFF1D1B16);
+  static const Color outline = Color(0xFF887366);
+  static const Color surfaceContainerHighest = Color(0xFFE7E2D9);
+  static const Color secondaryFixed = Color(0xFFAEF1C6);
+  static const Color inverseOnSurface = Color(0xFFF6F0E7);
+  static const Color onPrimaryContainer = Color(0xFFFFFBFF);
+  static const Color surface = Color(0xFFFFF9EF);
+  static const Color onPrimaryFixed = Color(0xFF321300);
+  static const Color primaryContainer = Color(0xFFB65B14);
+  static const Color inversePrimary = Color(0xFFFFB68A);
+  static const Color surfaceContainerHigh = Color(0xFFEDE7DE);
+  static const Color onTertiaryContainer = Color(0xFFFBFDFF);
+  static const Color onTertiary = Color(0xFFFFFFFF);
+  static const Color errorContainer = Color(0xFFFFDAD6);
+  static const Color onSecondaryFixedVariant = Color(0xFF0A5132);
+  static const Color secondaryFixedDim = Color(0xFF93D5AB);
+  static const Color onPrimary = Color(0xFFFFFFFF);
+  static const Color onError = Color(0xFFFFFFFF);
+  static const Color secondary = Color(0xFF2A6A48);
+  static const Color primaryFixed = Color(0xFFFFDBC8);
+  static const Color secondaryContainer = Color(0xFFACEFC3);
+  static const Color surfaceWhite = Color(0xFFFFFFFF);
+  static const Color onSecondary = Color(0xFFFFFFFF);
+  static const Color tertiary = Color(0xFF006481);
+  static const Color onSurfaceVariant = Color(0xFF554338);
+  static const Color surfaceContainer = Color(0xFFF3EDE4);
+  static const Color onSurface = Color(0xFF1D1B16);
+  static const Color surfaceDim = Color(0xFFDFD9D1);
+  static const Color background = Color(0xFFFFF9EF);
+  static const Color surfaceBright = Color(0xFFFFF9EF);
+  static const Color onTertiaryFixedVariant = Color(0xFF004D64);
+  static const Color surfaceContainerLowest = Color(0xFFFFFFFF);
+  static const Color onErrorContainer = Color(0xFF93000A);
+  static const Color error = Color(0xFFBA1A1A);
+  static const Color surfaceVariant = Color(0xFFE7E2D9);
+  static const Color inverseSurface = Color(0xFF32302A);
+  static const Color emergencyRed = Color(0xFFBA1A1A);
+  static const Color tertiaryFixed = Color(0xFFBEE9FF);
+  static const Color outlineVariant = Color(0xFFDCC1B3);
+  static const Color onTertiaryFixed = Color(0xFF001F2A);
+  static const Color primaryFixedDim = Color(0xFFFFB68A);
+  static const Color onPrimaryFixedVariant = Color(0xFF743500);
+  static const Color surfaceContainerLow = Color(0xFFF9F3EA);
+  static const Color surfaceTint = Color(0xFF984700);
+  static const Color onSecondaryFixed = Color(0xFF002111);
+  static const Color tertiaryContainer = Color(0xFF007EA2);
+
+  // Legacy colors for backwards compatibility during refactor
+  static const cream = Color(0xFFFFF9EF);
+  static const terracotta = Color(0xFF954500);
+  static const forestGreen = Color(0xFF2A6A48);
   static const greenContainer = Color(0xFFACEFC3);
-  static const alertGold = Color(0xFF785600); // outside zone
   static const goldContainer = Color(0xFFEDE3CE);
-  static const emergencyRed = Color(0xFFBA1A1A); // SOS ONLY
   static const redContainer = Color(0xFFFFDAD6);
   static const ink = Color(0xFF1D1B16);
   static const inkVariant = Color(0xFF554338);
-  static const outline = Color(0xFF887366);
-  static const rustLabel = Color(0xFFA6462E); // "DAY 9 OF 21" eyebrow
+  static const rustLabel = Color(0xFFA6462E);
 }

@@ -18,11 +18,11 @@ class VsCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: VsColors.surfaceWhite,
         borderRadius: BorderRadius.circular(VsDimens.cardRadius),
-        boxShadow: [
+        boxShadow: const [
           BoxShadow(
-            color: VsColors.ink.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+            color: Color(0x141A1A1A), // rgba(26, 26, 26, 0.08)
+            blurRadius: 20,
+            offset: Offset(0, 4),
           ),
         ],
       ),
