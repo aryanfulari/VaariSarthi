@@ -4,6 +4,7 @@ class VsColors {
   static const cream = Color(0xFFFFF9EF); // background, low glare outdoors
   static const surfaceWhite = Color(0xFFFFFFFF); // cards
   static const terracotta = Color(0xFF954500); // primary
+  static const primary = terracotta;
   static const forestGreen = Color(0xFF2A6A48); // within zone
   static const greenContainer = Color(0xFFACEFC3);
   static const alertGold = Color(0xFF785600); // outside zone

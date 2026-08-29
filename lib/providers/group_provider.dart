@@ -179,4 +179,12 @@ class GroupProvider with ChangeNotifier {
     _isLoading = value;
     notifyListeners();
   }
+
+  Dindi? lookupGroup(String dindiId) {
+    return _repository.lookupGroup(dindiId);
+  }
+
+  List<Warkari> lookupGroupMembers(String dindiId) {
+    return _repository.lookupGroupMembers(dindiId);
+  }
 }

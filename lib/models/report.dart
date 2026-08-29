@@ -11,6 +11,8 @@ class LostFoundReport {
   final int? occurredAt; // optional BY DESIGN
   final String reporterId;
   final bool isResolved;
+  final bool isRoutedToGroup;
+  final String? routedGroupId;
 
   LostFoundReport({
     required this.id,
@@ -23,6 +25,8 @@ class LostFoundReport {
     this.occurredAt,
     required this.reporterId,
     required this.isResolved,
+    this.isRoutedToGroup = false,
+    this.routedGroupId,
   });
 
   Map<String, dynamic> toJson() {
@@ -37,6 +41,8 @@ class LostFoundReport {
       'occurredAt': occurredAt,
       'reporterId': reporterId,
       'isResolved': isResolved,
+      'isRoutedToGroup': isRoutedToGroup,
+      'routedGroupId': routedGroupId,
     };
   }
 
@@ -53,6 +59,8 @@ class LostFoundReport {
       occurredAt: json['occurredAt'] as int?,
       reporterId: json['reporterId'] as String,
       isResolved: json['isResolved'] as bool? ?? false,
+      isRoutedToGroup: json['isRoutedToGroup'] as bool? ?? false,
+      routedGroupId: json['routedGroupId'] as String?,
     );
   }
 }

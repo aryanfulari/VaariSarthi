@@ -94,8 +94,34 @@ class GroupRepository {
   // Join group by 4-digit ID
   Future<Dindi?> joinGroup(String dindiId, Warkari warkari) async {
     // 1. Look up the group in our local simulation registry
-    final dindi = _lookupGroupInRegistry(dindiId);
-    if (dindi == null) throw Exception('No group found for ID $dindiId.');
+    var dindi = _lookupGroupInRegistry(dindiId);
+    if (dindi == null) {
+      // Auto-seed a mock group for the demo
+      dindi = Dindi(
+        id: dindiId,
+        name: "Mauli Dindi $dindiId",
+        leaderId: "leader-mock-id",
+        leaderName: "Vitthal Rao",
+        maxSize: 10,
+        memberIds: ["leader-mock-id"],
+        startPoint: "Alandi",
+        endPoint: "Pandharpur",
+      );
+      final mockLeader = Warkari(
+        id: "leader-mock-id",
+        name: "Vitthal Rao",
+        age: 58,
+        gender: Gender.male,
+        deviceType: DeviceType.smartphone,
+        isLeader: true,
+        medical: MedicalProfile(
+          bloodGroup: "O+",
+          hasConditions: false,
+          emergencyContact: "9823012345",
+        ),
+      );
+      await _saveGroupToRegistry(dindi, [mockLeader]);
+    }
 
     if (dindi.memberIds.length >= dindi.maxSize) {
       throw Exception("Dindi is already full (max 10 members).");
@@ -224,5 +250,26 @@ class GroupRepository {
       };
       await _prefs.setString(_keyAllLocalGroups, jsonEncode(registry));
     } catch (_) {}
+  }
+
+  Dindi? lookupGroup(String dindiId) {
+    var dindi = _lookupGroupInRegistry(dindiId);
+    if (dindi == null && dindiId.length == 4) {
+      dindi = Dindi(
+        id: dindiId,
+        name: "Mauli Dindi $dindiId",
+        leaderId: "leader-mock-id",
+        leaderName: "Vitthal Rao",
+        maxSize: 10,
+        memberIds: ["leader-mock-id"],
+        startPoint: "Alandi",
+        endPoint: "Pandharpur",
+      );
+    }
+    return dindi;
+  }
+
+  List<Warkari> lookupGroupMembers(String dindiId) {
+    return _lookupMembersInRegistry(dindiId);
   }
 }

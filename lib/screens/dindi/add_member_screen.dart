@@ -388,11 +388,11 @@ class _AddMemberScreenState extends State<AddMemberScreen> {
                         );
 
                         if (mounted) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                                content: Text('Member added successfully!')),
+                          Navigator.pushReplacementNamed(
+                            context,
+                            '/member-added',
+                            arguments: _name,
                           );
-                          Navigator.pop(context);
                         }
                       } catch (e) {
                         if (mounted) {

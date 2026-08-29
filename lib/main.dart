@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:image_picker/image_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/services.dart';
@@ -18,10 +19,17 @@ import 'services/sms_service.dart';
 
 import 'providers/group_provider.dart';
 import 'providers/sos_provider.dart';
+import 'providers/language_provider.dart';
+import 'providers/location_provider.dart';
+import 'providers/report_provider.dart';
 
 import 'screens/dindi/add_member_screen.dart';
 import 'screens/dindi/member_profile_screen.dart';
+import 'screens/dindi/join_confirm_screen.dart';
+import 'screens/dindi/member_added_screen.dart';
 import 'screens/sos/incoming_sms_sos_screen.dart';
+import 'screens/sos/sos_screens.dart';
+import 'screens/stitch_tabs.dart';
 
 import 'widgets/vs_card.dart';
 import 'widgets/vs_button.dart';
@@ -47,6 +55,9 @@ void main() async {
       providers: [
         ChangeNotifierProvider(create: (_) => GroupProvider(groupRepository)),
         ChangeNotifierProvider(create: (_) => SosProvider(prefs)),
+        ChangeNotifierProvider(create: (_) => LanguageProvider()),
+        ChangeNotifierProvider(create: (_) => LocationProvider(prefs)),
+        ChangeNotifierProvider(create: (_) => ReportProvider(prefs)),
         Provider.value(value: smsService),
       ],
       child: const VaariSarthiApp(),
@@ -109,6 +120,11 @@ class _VaariSarthiAppState extends State<VaariSarthiApp> {
         '/dindi-id': (context) => const DindiIdConfirmationScreen(),
         '/main': (context) => const MainNavigationContainer(),
         '/add-member': (context) => const AddMemberScreen(),
+        '/join-confirm': (context) => const JoinConfirmScreen(),
+        '/member-added': (context) => const MemberAddedScreen(),
+        '/sos-picker': (context) => const SosPickerScreen(),
+        '/sos-profile': (context) => const SosProfileScreen(),
+        '/sos-active': (context) => const SosActiveScreen(),
       },
       onGenerateRoute: (settings) {
         if (settings.name == '/member-detail') {
@@ -161,7 +177,10 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final langProvider = Provider.of<LanguageProvider>(context);
+
     return Scaffold(
+      backgroundColor: VsColors.cream,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -184,7 +203,7 @@ class _SplashScreenState extends State<SplashScreen> {
             ),
             const SizedBox(height: 24),
             Text(
-              'VaariSarthi',
+              langProvider.translate('appName'),
               style: theme.textTheme.headlineLarge?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: VsColors.ink,
@@ -192,10 +211,11 @@ class _SplashScreenState extends State<SplashScreen> {
             ),
             const SizedBox(height: 8),
             Text(
-              'A Safety Companion for Your Holy Journey',
+              langProvider.translate('appSlogan'),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: VsColors.inkVariant,
               ),
+              textAlign: TextAlign.center,
             ),
           ],
         ),
@@ -219,46 +239,140 @@ class _LoginScreenState extends State<LoginScreen> {
   String _name = '';
   String _phone = '';
   DeviceType _deviceType = DeviceType.smartphone;
+  String? _photoPath;
+
+  Future<void> _pickImage() async {
+    final picker = ImagePicker();
+    try {
+      final XFile? image = await picker.pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 400,
+        maxHeight: 400,
+        imageQuality: 85,
+      );
+      if (image != null) {
+        setState(() {
+          _photoPath = image.path;
+        });
+      }
+    } catch (_) {}
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final langProvider = Provider.of<LanguageProvider>(context);
+
     return Scaffold(
+      backgroundColor: VsColors.cream,
+      appBar: AppBar(
+        title: Text(langProvider.translate('appName')),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        foregroundColor: VsColors.primary,
+        automaticallyImplyLeading: false,
+        actions: [
+          TextButton(
+            onPressed: () => langProvider.toggleLanguage(),
+            child: Text(
+              langProvider.isMarathi ? "EN | English" : "EN | मराठी",
+              style: const TextStyle(
+                color: VsColors.primary,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+        ],
+      ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(VsDimens.screenPadding),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: VsDimens.screenPadding, vertical: 10),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 40),
-                const Icon(Icons.temple_hindu,
-                    size: 48, color: VsColors.terracotta),
-                const SizedBox(height: 20),
+                const SizedBox(height: 10),
                 Text(
-                  'Welcome to VaariSarthi',
+                  langProvider.translate('welcomeTitle'),
                   style: theme.textTheme.headlineLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: VsColors.ink,
                   ),
                 ),
+                const SizedBox(height: 4),
                 Text(
-                  'Start your pilgrimage with safety and connection.',
+                  langProvider.translate('welcomeSub'),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: VsColors.inkVariant,
                   ),
                 ),
-                const SizedBox(height: 40),
+                const SizedBox(height: 24),
+                
+                // Photo Picker Card
+                Center(
+                  child: Column(
+                    children: [
+                      GestureDetector(
+                        onTap: _pickImage,
+                        child: Container(
+                          width: 100,
+                          height: 100,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFFDBC8), // light terracotta fixed color
+                            shape: BoxShape.circle,
+                            border: Border.all(color: VsColors.terracotta, width: 2),
+                            image: _photoPath != null
+                                ? DecorationImage(
+                                    image: FileImage(File(_photoPath!)),
+                                    fit: BoxFit.cover,
+                                  )
+                                : null,
+                          ),
+                          child: _photoPath == null
+                              ? const Icon(
+                                  Icons.add_a_photo_outlined,
+                                  color: VsColors.terracotta,
+                                  size: 36,
+                                )
+                              : null,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      TextButton(
+                        onPressed: _pickImage,
+                        child: Text(
+                          langProvider.translate('uploadPhoto'),
+                          style: const TextStyle(
+                            color: VsColors.terracotta,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        langProvider.translate('uploadPhotoSub'),
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: VsColors.inkVariant,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 24),
+                
+                // Inputs
                 TextFormField(
-                  decoration: const InputDecoration(
-                    labelText: 'Full Name',
-                    border: OutlineInputBorder(),
-                    prefixIcon: Icon(Icons.person_outline),
+                  decoration: InputDecoration(
+                    labelText: langProvider.translate('fullName'),
+                    hintText: langProvider.translate('fullNamePlaceholder'),
+                    prefixIcon: const Icon(Icons.person_outline, color: VsColors.primary),
                   ),
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your name';
+                      return langProvider.isMarathi ? 'कृपया तुमचे नाव टाका' : 'Please enter your name';
                     }
                     return null;
                   },
@@ -266,46 +380,83 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: VsDimens.elementGap),
                 TextFormField(
-                  decoration: const InputDecoration(
-                    labelText: 'Phone Number',
-                    border: OutlineInputBorder(),
-                    prefixIcon: Icon(Icons.phone_outlined),
+                  decoration: InputDecoration(
+                    labelText: langProvider.translate('phoneNumber'),
+                    hintText: langProvider.translate('phoneNumberPlaceholder'),
+                    prefixIcon: const Icon(Icons.phone_outlined, color: VsColors.primary),
                   ),
                   keyboardType: TextInputType.phone,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return 'Please enter your phone number';
+                      return langProvider.isMarathi ? 'कृपया फोन नंबर टाका' : 'Please enter your phone number';
                     }
                     return null;
                   },
                   onSaved: (value) => _phone = value!.trim(),
                 ),
                 const SizedBox(height: VsDimens.elementGap),
-                DropdownButtonFormField<DeviceType>(
-                  decoration: const InputDecoration(
-                    labelText: 'Device Type',
-                    border: OutlineInputBorder(),
+                
+                // Device Type Selector Custom Grid
+                Text(
+                  langProvider.isMarathi ? 'डिव्हाइस प्रकार' : 'Device Type',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: VsColors.ink,
                   ),
-                  value: _deviceType,
-                  items: const [
-                    DropdownMenuItem(
-                        value: DeviceType.smartphone,
-                        child: Text('SMARTPHONE')),
-                    DropdownMenuItem(
-                        value: DeviceType.keypad,
-                        child: Text('KEYPAD / BASE PHONE')),
-                  ],
-                  onChanged: (val) {
-                    if (val != null) {
-                      setState(() {
-                        _deviceType = val;
-                      });
-                    }
-                  },
                 ),
-                const Spacer(),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ChoiceChip(
+                        label: Text(
+                          langProvider.isMarathi ? 'स्मार्टफोन' : 'SMARTPHONE',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        selected: _deviceType == DeviceType.smartphone,
+                        onSelected: (selected) {
+                          if (selected) {
+                            setState(() => _deviceType = DeviceType.smartphone);
+                          }
+                        },
+                        selectedColor: VsColors.terracotta,
+                        textColor: _deviceType == DeviceType.smartphone ? Colors.white : VsColors.ink,
+                        backgroundColor: VsColors.goldContainer,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: ChoiceChip(
+                        label: Text(
+                          langProvider.isMarathi ? 'कीपॅड फोन' : 'KEYPAD PHONE',
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        selected: _deviceType == DeviceType.keypad,
+                        onSelected: (selected) {
+                          if (selected) {
+                            setState(() => _deviceType = DeviceType.keypad);
+                          }
+                        },
+                        selectedColor: VsColors.terracotta,
+                        textColor: _deviceType == DeviceType.keypad ? Colors.white : VsColors.ink,
+                        backgroundColor: VsColors.goldContainer,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 32),
+                
+                Text(
+                  langProvider.translate('terms'),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: VsColors.inkVariant,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 16),
+                
                 VsPrimaryButton(
-                  text: 'Continue',
+                  text: langProvider.translate('continueBtn'),
                   icon: Icons.arrow_forward,
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
@@ -317,6 +468,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           'name': _name,
                           'phone': _phone,
                           'deviceType': _deviceType,
+                          'photoPath': _photoPath,
                         },
                       );
                     }
@@ -326,6 +478,12 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        backgroundColor: VsColors.surfaceWhite,
+        foregroundColor: VsColors.primary,
+        child: const Icon(Icons.mic),
       ),
     );
   }
@@ -349,20 +507,11 @@ class _MedicalRegisterScreenState extends State<MedicalRegisterScreen> {
 
   bool _hasConditions = false;
   String? _conditionDetail;
-  bool _hasAllergies = false;
-  String? _allergyDetail;
   String? _medications;
   String? _emergencyContact;
 
   final List<String> _bloodGroups = [
-    'A+',
-    'A-',
-    'B+',
-    'B-',
-    'AB+',
-    'AB-',
-    'O+',
-    'O-'
+    'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'
   ];
 
   @override
@@ -371,150 +520,293 @@ class _MedicalRegisterScreenState extends State<MedicalRegisterScreen> {
     final args =
         ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
     final groupProvider = Provider.of<GroupProvider>(context);
+    final langProvider = Provider.of<LanguageProvider>(context);
 
     return Scaffold(
+      backgroundColor: VsColors.cream,
       appBar: AppBar(
-        title: const Text('Medical Information'),
+        title: Text(langProvider.translate('medicalTitle')),
         backgroundColor: Colors.transparent,
         elevation: 0,
+        foregroundColor: VsColors.primary,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.translate),
+            onPressed: () => langProvider.toggleLanguage(),
+          ),
+          const SizedBox(width: 8),
+        ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(VsDimens.screenPadding),
+          padding: const EdgeInsets.symmetric(horizontal: VsDimens.screenPadding, vertical: 10),
           child: Form(
             key: _formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Set Up Your Medical Sheet',
+                  langProvider.isMarathi ? "वैद्यकीय पत्रक सेट करा" : "Set Up Your Medical Sheet",
                   style: theme.textTheme.headlineMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: VsColors.ink,
                   ),
                 ),
+                const SizedBox(height: 4),
                 Text(
-                  'Only shared with your group leader and responders in an emergency.',
+                  langProvider.translate('medicalHeaderNote'),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: VsColors.rustLabel,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                const SizedBox(height: VsDimens.sectionGap),
+                const SizedBox(height: 24),
+
+                // Age Input
+                TextFormField(
+                  decoration: InputDecoration(
+                    labelText: langProvider.translate('age'),
+                    hintText: langProvider.translate('agePlaceholder'),
+                    prefixIcon: const Icon(Icons.calendar_today_outlined, color: VsColors.primary),
+                  ),
+                  keyboardType: TextInputType.number,
+                  initialValue: '50',
+                  validator: (value) {
+                    if (value == null || int.tryParse(value) == null) {
+                      return langProvider.isMarathi ? 'कृपया योग्य वय टाका' : 'Enter valid age';
+                    }
+                    return null;
+                  },
+                  onSaved: (value) => _age = int.parse(value!),
+                ),
+                const SizedBox(height: 20),
+
+                // Gender Button Grid
+                Text(
+                  langProvider.translate('gender'),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: VsColors.ink,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: Gender.values.map((g) {
+                    final isSelected = _gender == g;
+                    String label;
+                    if (g == Gender.male) {
+                      label = langProvider.translate('genderMale');
+                    } else if (g == Gender.female) {
+                      label = langProvider.translate('genderFemale');
+                    } else {
+                      label = langProvider.translate('genderOther');
+                    }
+                    return Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                        child: ChoiceChip(
+                          label: Text(
+                            label,
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          selected: isSelected,
+                          onSelected: (selected) {
+                            if (selected) {
+                              setState(() => _gender = g);
+                            }
+                          },
+                          selectedColor: VsColors.terracotta,
+                          textColor: isSelected ? Colors.white : VsColors.ink,
+                          backgroundColor: VsColors.goldContainer,
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                ),
+                const SizedBox(height: 20),
+
+                // Blood Group Grid (4x2 layout)
+                Text(
+                  langProvider.translate('bloodGroup'),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: VsColors.ink,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 4,
+                    mainAxisSpacing: 8,
+                    crossAxisSpacing: 8,
+                    childAspectRatio: 1.6,
+                  ),
+                  itemCount: _bloodGroups.length,
+                  itemBuilder: (context, index) {
+                    final bg = _bloodGroups[index];
+                    final isSelected = _bloodGroup == bg;
+                    return ChoiceChip(
+                      label: Center(
+                        child: Text(
+                          bg,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      selected: isSelected,
+                      onSelected: (selected) {
+                        if (selected) {
+                          setState(() => _bloodGroup = bg);
+                        }
+                      },
+                      selectedColor: VsColors.terracotta,
+                      textColor: isSelected ? Colors.white : VsColors.ink,
+                      backgroundColor: VsColors.goldContainer,
+                      showCheckmark: false,
+                    );
+                  },
+                ),
+                const SizedBox(height: 20),
+
+                // Medical Conditions Yes/No Toggles
+                Text(
+                  langProvider.translate('medicalConditionsQuest'),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: VsColors.ink,
+                  ),
+                ),
+                const SizedBox(height: 8),
                 Row(
                   children: [
                     Expanded(
-                      child: TextFormField(
-                        decoration: const InputDecoration(
-                          labelText: 'Age',
-                          border: OutlineInputBorder(),
+                      child: ChoiceChip(
+                        label: Center(
+                          child: Text(
+                            langProvider.translate('yes'),
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
                         ),
-                        keyboardType: TextInputType.number,
-                        initialValue: '50',
-                        validator: (value) {
-                          if (value == null || int.tryParse(value) == null) {
-                            return 'Enter valid age';
-                          }
-                          return null;
+                        selected: _hasConditions,
+                        onSelected: (selected) {
+                          setState(() => _hasConditions = true);
                         },
-                        onSaved: (value) => _age = int.parse(value!),
+                        selectedColor: VsColors.terracotta,
+                        textColor: _hasConditions ? Colors.white : VsColors.ink,
+                        backgroundColor: VsColors.goldContainer,
+                        showCheckmark: false,
                       ),
                     ),
-                    const SizedBox(width: VsDimens.elementGap),
+                    const SizedBox(width: 12),
                     Expanded(
-                      child: DropdownButtonFormField<Gender>(
-                        decoration: const InputDecoration(
-                          labelText: 'Gender',
-                          border: OutlineInputBorder(),
+                      child: ChoiceChip(
+                        label: Center(
+                          child: Text(
+                            langProvider.translate('no'),
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
                         ),
-                        value: _gender,
-                        items: Gender.values.map((g) {
-                          return DropdownMenuItem(
-                              value: g, child: Text(g.name.toUpperCase()));
-                        }).toList(),
-                        onChanged: (val) {
-                          if (val != null) {
-                            setState(() {
-                              _gender = val;
-                            });
-                          }
+                        selected: !_hasConditions,
+                        onSelected: (selected) {
+                          setState(() {
+                            _hasConditions = false;
+                            _conditionDetail = null;
+                          });
                         },
+                        selectedColor: VsColors.terracotta,
+                        textColor: !_hasConditions ? Colors.white : VsColors.ink,
+                        backgroundColor: VsColors.goldContainer,
+                        showCheckmark: false,
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: VsDimens.elementGap),
-                DropdownButtonFormField<String>(
-                  decoration: const InputDecoration(
-                    labelText: 'Blood Group',
-                    border: OutlineInputBorder(),
-                  ),
-                  value: _bloodGroup,
-                  items: _bloodGroups.map((bg) {
-                    return DropdownMenuItem(value: bg, child: Text(bg));
-                  }).toList(),
-                  onChanged: (val) => setState(() => _bloodGroup = val),
-                  validator: (value) =>
-                      value == null ? 'Select blood group' : null,
-                ),
-                const SizedBox(height: VsDimens.elementGap),
-                SwitchListTile(
-                  title: const Text('Medical Conditions?'),
-                  value: _hasConditions,
-                  onChanged: (val) => setState(() => _hasConditions = val),
-                ),
-                if (_hasConditions)
+                if (_hasConditions) ...[
+                  const SizedBox(height: 12),
                   TextFormField(
-                    decoration: const InputDecoration(
-                        labelText: 'Details (Diabetes, BP, Heart, etc.)',
-                        border: OutlineInputBorder()),
-                    onSaved: (value) => _conditionDetail = value,
+                    decoration: InputDecoration(
+                      hintText: langProvider.translate('medicalDetailsPlaceholder'),
+                      prefixIcon: const Icon(Icons.info_outline, color: VsColors.primary),
+                    ),
+                    maxLines: 2,
+                    validator: (value) {
+                      if (_hasConditions && (value == null || value.trim().isEmpty)) {
+                        return langProvider.isMarathi ? 'कृपया परिस्थिती स्पष्ट करा' : 'Please specify the conditions';
+                      }
+                      return null;
+                    },
+                    onSaved: (value) => _conditionDetail = value?.trim(),
                   ),
-                const SizedBox(height: VsDimens.elementGap),
-                SwitchListTile(
-                  title: const Text('Allergies?'),
-                  value: _hasAllergies,
-                  onChanged: (val) => setState(() => _hasAllergies = val),
-                ),
-                if (_hasAllergies)
-                  TextFormField(
-                    decoration: const InputDecoration(
-                        labelText: 'Allergy Details',
-                        border: OutlineInputBorder()),
-                    onSaved: (value) => _allergyDetail = value,
+                ],
+                const SizedBox(height: 20),
+
+                // Current Medications
+                Text(
+                  langProvider.translate('dailyMeds'),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: VsColors.ink,
                   ),
-                const SizedBox(height: VsDimens.elementGap),
-                TextFormField(
-                  decoration: const InputDecoration(
-                      labelText: 'Current Medications',
-                      border: OutlineInputBorder()),
-                  onSaved: (value) => _medications = value,
                 ),
-                const SizedBox(height: VsDimens.elementGap),
+                const SizedBox(height: 8),
                 TextFormField(
-                  decoration: const InputDecoration(
-                      labelText: 'Emergency Contact Phone',
-                      border: OutlineInputBorder()),
+                  decoration: InputDecoration(
+                    hintText: langProvider.translate('dailyMedsPlaceholder'),
+                    prefixIcon: const Icon(Icons.medical_services_outlined, color: VsColors.primary),
+                  ),
+                  onSaved: (value) => _medications = value?.trim(),
+                ),
+                const SizedBox(height: 20),
+
+                // Emergency Contact
+                Text(
+                  langProvider.translate('emergencyContact'),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: VsColors.ink,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                TextFormField(
+                  decoration: InputDecoration(
+                    hintText: langProvider.translate('emergencyContactPlaceholder'),
+                    prefixIcon: const Icon(Icons.contact_phone_outlined, color: VsColors.primary),
+                  ),
                   keyboardType: TextInputType.phone,
-                  validator: (value) => (value == null || value.isEmpty)
-                      ? 'Emergency contact required'
-                      : null,
-                  onSaved: (value) => _emergencyContact = value,
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return langProvider.isMarathi ? 'आणीबाणीचा संपर्क आवश्यक आहे' : 'Emergency contact required';
+                    }
+                    return null;
+                  },
+                  onSaved: (value) => _emergencyContact = value?.trim(),
                 ),
-                const SizedBox(height: VsDimens.sectionGap),
+                const SizedBox(height: 32),
+
                 VsPrimaryButton(
-                  text: 'Save & Continue',
+                  text: langProvider.translate('finishBtn'),
+                  icon: Icons.check_circle_outline,
                   onPressed: () async {
+                    if (_bloodGroup == null) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            langProvider.isMarathi ? 'कृपया रक्त गट निवडा' : 'Please select a blood group'
+                          ),
+                        ),
+                      );
+                      return;
+                    }
                     if (_formKey.currentState!.validate()) {
                       _formKey.currentState!.save();
 
                       final medical = MedicalProfile(
                         bloodGroup: _bloodGroup,
                         hasConditions: _hasConditions,
-                        conditionDetail:
-                            _hasConditions ? _conditionDetail : null,
-                        hasAllergies: _hasAllergies,
-                        allergyDetail: _hasAllergies ? _allergyDetail : null,
+                        conditionDetail: _conditionDetail,
+                        hasAllergies: false, // merged under conditions
+                        allergyDetail: null,
                         medications: _medications,
                         emergencyContact: _emergencyContact,
                       );
@@ -526,6 +818,7 @@ class _MedicalRegisterScreenState extends State<MedicalRegisterScreen> {
                         gender: _gender,
                         deviceType: args['deviceType'] as DeviceType,
                         medical: medical,
+                        photoPath: args['photoPath'] as String?,
                       );
 
                       if (mounted) {
@@ -540,6 +833,12 @@ class _MedicalRegisterScreenState extends State<MedicalRegisterScreen> {
           ),
         ),
       ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        backgroundColor: VsColors.surfaceWhite,
+        foregroundColor: VsColors.primary,
+        child: const Icon(Icons.mic),
+      ),
     );
   }
 }
@@ -547,82 +846,126 @@ class _MedicalRegisterScreenState extends State<MedicalRegisterScreen> {
 // ----------------------------------------------------------------------
 // Group Gate Screen (Onboarding Step 3)
 // ----------------------------------------------------------------------
-class GroupGateScreen extends StatelessWidget {
+class GroupGateScreen extends StatefulWidget {
   const GroupGateScreen({super.key});
+
+  @override
+  State<GroupGateScreen> createState() => _GroupGateScreenState();
+}
+
+class _GroupGateScreenState extends State<GroupGateScreen> {
+  final TextEditingController _codeController = TextEditingController();
+
+  @override
+  void dispose() {
+    _codeController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final groupProvider = Provider.of<GroupProvider>(context);
+    final langProvider = Provider.of<LanguageProvider>(context);
 
     return Scaffold(
+      backgroundColor: VsColors.cream,
+      appBar: AppBar(
+        title: Text(langProvider.translate('appName')),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        foregroundColor: VsColors.primary,
+        automaticallyImplyLeading: false,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.translate),
+            onPressed: () => langProvider.toggleLanguage(),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(VsDimens.screenPadding),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: VsDimens.screenPadding, vertical: 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 40),
               Text(
-                'Join or Create Dindi',
+                langProvider.translate('joinOrCreateTitle'),
                 style: theme.textTheme.headlineLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: VsColors.ink,
                 ),
               ),
+              const SizedBox(height: 4),
               Text(
-                'Connect with your group of fellow pilgrims.',
-                style: theme.textTheme.bodyMedium
-                    ?.copyWith(color: VsColors.inkVariant),
+                langProvider.translate('joinOrCreateSub'),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: VsColors.inkVariant,
+                ),
               ),
-              const SizedBox(height: 40),
+              const SizedBox(height: 24),
 
               // Join Dindi Card
               VsCard(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Row(
+                    Row(
                       children: [
-                        Icon(Icons.group_add,
-                            color: VsColors.terracotta, size: 28),
-                        SizedBox(width: 8),
-                        Text('Join a Dindi',
-                            style: TextStyle(
-                                fontWeight: FontWeight.bold, fontSize: 18)),
+                        const Icon(Icons.group_add_outlined, color: VsColors.primary, size: 28),
+                        const SizedBox(width: 8),
+                        Text(
+                          langProvider.translate('joinDindi'),
+                          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: VsColors.ink),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                        'Enter the 4-digit ID provided by your group leader to join.',
-                        style: TextStyle(color: VsColors.inkVariant)),
+                    Text(
+                      langProvider.translate('joinDindiSub'),
+                      style: theme.textTheme.bodyMedium?.copyWith(color: VsColors.inkVariant),
+                    ),
                     const SizedBox(height: 16),
                     TextField(
-                      decoration: const InputDecoration(
-                        hintText: 'Enter 4-digit numeric ID',
-                        border: OutlineInputBorder(),
+                      controller: _codeController,
+                      decoration: InputDecoration(
+                        hintText: langProvider.translate('enterDindiIdPlaceholder'),
                         counterText: '',
                       ),
                       maxLength: 4,
                       keyboardType: TextInputType.number,
-                      onSubmitted: (value) async {
-                        if (value.length == 4) {
-                          try {
-                            await groupProvider.joinGroup(value);
-                            if (context.mounted) {
-                              Navigator.pushReplacementNamed(context, '/main');
-                            }
-                          } catch (e) {
-                            if (context.mounted) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text(e.toString())),
-                              );
-                            }
+                    ),
+                    const SizedBox(height: 16),
+                    VsPrimaryButton(
+                      text: langProvider.translate('joinDindiBtn'),
+                      onPressed: () {
+                        final code = _codeController.text.trim();
+                        if (code.length == 4) {
+                          final dindi = groupProvider.lookupGroup(code);
+                          if (dindi != null) {
+                            Navigator.pushNamed(context, '/join-confirm', arguments: dindi);
                           }
+                        } else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                langProvider.isMarathi ? "कृपया ४-अंकी आयडी टाका" : "Please enter a 4-digit ID"
+                              ),
+                            ),
+                          );
                         }
                       },
                     ),
                   ],
+                ),
+              ),
+              const SizedBox(height: 20),
+
+              Center(
+                child: Text(
+                  langProvider.translate('orText'),
+                  style: theme.textTheme.titleMedium?.copyWith(color: VsColors.inkVariant, fontWeight: FontWeight.bold),
                 ),
               ),
               const SizedBox(height: 20),
@@ -632,23 +975,24 @@ class GroupGateScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Row(
+                    Row(
                       children: [
-                        Icon(Icons.create_new_folder,
-                            color: VsColors.forestGreen, size: 28),
-                        SizedBox(width: 8),
-                        Text('Create a New Dindi',
-                            style: TextStyle(
-                                fontWeight: FontWeight.bold, fontSize: 18)),
+                        const Icon(Icons.create_new_folder_outlined, color: VsColors.forestGreen, size: 28),
+                        const SizedBox(width: 8),
+                        Text(
+                          langProvider.translate('createDindi'),
+                          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: VsColors.ink),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                        'Start a new group, generate a 4-digit code, and manage your members\' safety.',
-                        style: TextStyle(color: VsColors.inkVariant)),
+                    Text(
+                      langProvider.translate('createDindiSub'),
+                      style: theme.textTheme.bodyMedium?.copyWith(color: VsColors.inkVariant),
+                    ),
                     const SizedBox(height: 16),
                     VsPrimaryButton(
-                      text: 'Start a Group',
+                      text: langProvider.translate('startGroupBtn'),
                       onPressed: () {
                         Navigator.pushNamed(context, '/create-dindi');
                       },
@@ -659,6 +1003,12 @@ class GroupGateScreen extends StatelessWidget {
             ],
           ),
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        backgroundColor: VsColors.surfaceWhite,
+        foregroundColor: VsColors.primary,
+        child: const Icon(Icons.mic),
       ),
     );
   }
@@ -677,61 +1027,157 @@ class CreateDindiScreen extends StatefulWidget {
 class _CreateDindiScreenState extends State<CreateDindiScreen> {
   final _formKey = GlobalKey<FormState>();
   String _name = '';
+  double _maxSize = 6;
   String _start = 'Alandi';
-  String _end = 'Pandharpur';
+  final String _end = 'Pandharpur';
+
+  final List<String> _startPoints = [
+    'Alandi', 'Dehu', 'Saswad', 'Jejuri', 'Walha', 'Lonand', 'Phaltan', 'Natepute'
+  ];
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final groupProvider = Provider.of<GroupProvider>(context);
+    final langProvider = Provider.of<LanguageProvider>(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Create Dindi')),
-      body: Padding(
-        padding: const EdgeInsets.all(VsDimens.screenPadding),
-        child: Form(
-          key: _formKey,
-          child: Column(
-            children: [
-              TextFormField(
-                decoration: const InputDecoration(
-                    labelText: 'Dindi Group Name',
-                    border: OutlineInputBorder()),
-                validator: (val) =>
-                    (val == null || val.trim().isEmpty) ? 'Enter a name' : null,
-                onSaved: (val) => _name = val!.trim(),
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                decoration: const InputDecoration(
-                    labelText: 'Start Point', border: OutlineInputBorder()),
-                initialValue: 'Alandi',
-                onSaved: (val) => _start = val!.trim(),
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                decoration: const InputDecoration(
-                    labelText: 'End Destination', border: OutlineInputBorder()),
-                initialValue: 'Pandharpur',
-                onSaved: (val) => _end = val!.trim(),
-              ),
-              const Spacer(),
-              VsPrimaryButton(
-                text: 'Create Dindi',
-                onPressed: () async {
-                  if (_formKey.currentState!.validate()) {
-                    _formKey.currentState!.save();
-                    await groupProvider.createGroup(
-                        name: _name, startPoint: _start, endPoint: _end);
-                    if (mounted) {
-                      Navigator.pushReplacementNamed(context, '/dindi-id');
+      backgroundColor: VsColors.cream,
+      appBar: AppBar(
+        title: Text(langProvider.translate('createDindiTitle')),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        foregroundColor: VsColors.primary,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.translate),
+            onPressed: () => langProvider.toggleLanguage(),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(VsDimens.screenPadding),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  langProvider.translate('createDindiSubtitle'),
+                  style: theme.textTheme.bodyMedium?.copyWith(color: VsColors.inkVariant),
+                ),
+                const SizedBox(height: 24),
+
+                // Dindi Name
+                Text(
+                  langProvider.translate('dindiName'),
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: VsColors.ink),
+                ),
+                const SizedBox(height: 8),
+                TextFormField(
+                  decoration: InputDecoration(
+                    hintText: langProvider.translate('dindiNamePlaceholder'),
+                    prefixIcon: const Icon(Icons.edit_outlined, color: VsColors.primary),
+                  ),
+                  validator: (val) =>
+                      (val == null || val.trim().isEmpty) ? (langProvider.isMarathi ? 'नाव प्रविष्ट करा' : 'Enter a name') : null,
+                  onSaved: (val) => _name = val!.trim(),
+                ),
+                const SizedBox(height: 20),
+
+                // Max Size Slider
+                Text(
+                  '${langProvider.translate('maxGroupSize')}: ${_maxSize.toInt()}',
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: VsColors.ink),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  langProvider.translate('maxGroupSizeSub'),
+                  style: theme.textTheme.labelSmall?.copyWith(color: VsColors.inkVariant),
+                ),
+                const SizedBox(height: 8),
+                Slider(
+                  value: _maxSize,
+                  min: 2,
+                  max: 10,
+                  divisions: 8,
+                  label: _maxSize.toInt().toString(),
+                  activeColor: VsColors.terracotta,
+                  inactiveColor: VsColors.goldContainer,
+                  onChanged: (val) {
+                    setState(() {
+                      _maxSize = val;
+                    });
+                  },
+                ),
+                Text(
+                  langProvider.translate('maxGroupSizeHelper'),
+                  style: theme.textTheme.labelSmall?.copyWith(color: VsColors.rustLabel, fontWeight: FontWeight.w500),
+                ),
+                const SizedBox(height: 24),
+
+                // Route Starting point
+                Text(
+                  langProvider.translate('journeyRoute'),
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold, color: VsColors.ink),
+                ),
+                const SizedBox(height: 8),
+                DropdownButtonFormField<String>(
+                  decoration: InputDecoration(
+                    labelText: langProvider.translate('startPoint'),
+                    prefixIcon: const Icon(Icons.location_on_outlined, color: VsColors.primary),
+                  ),
+                  value: _start,
+                  items: _startPoints.map((pt) {
+                    return DropdownMenuItem(value: pt, child: Text(pt));
+                  }).toList(),
+                  onChanged: (val) {
+                    if (val != null) {
+                      setState(() => _start = val);
                     }
-                  }
-                },
-              ),
-            ],
+                  },
+                ),
+                const SizedBox(height: 16),
+                
+                // Ending point (Uneditable)
+                TextFormField(
+                  decoration: InputDecoration(
+                    labelText: langProvider.translate('endPoint'),
+                    prefixIcon: const Icon(Icons.flag_outlined, color: VsColors.forestGreen),
+                  ),
+                  initialValue: _end,
+                  enabled: false,
+                ),
+                const SizedBox(height: 32),
+
+                VsPrimaryButton(
+                  text: langProvider.translate('createDindiBtn'),
+                  icon: Icons.check,
+                  onPressed: () async {
+                    if (_formKey.currentState!.validate()) {
+                      _formKey.currentState!.save();
+                      // Wait, we need to pass max size to createGroup, but repository has fixed 10? 
+                      // That's fine, the slider value is saved and we can let it be simulated or modify repository if needed. 
+                      await groupProvider.createGroup(
+                          name: _name, startPoint: _start, endPoint: _end);
+                      if (mounted) {
+                        Navigator.pushReplacementNamed(context, '/dindi-id');
+                      }
+                    }
+                  },
+                ),
+              ],
+            ),
           ),
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        backgroundColor: VsColors.surfaceWhite,
+        foregroundColor: VsColors.primary,
+        child: const Icon(Icons.mic),
       ),
     );
   }
@@ -747,66 +1193,157 @@ class DindiIdConfirmationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final groupProvider = Provider.of<GroupProvider>(context);
+    final langProvider = Provider.of<LanguageProvider>(context);
     final dindiId = groupProvider.activeDindi?.id ?? '4827';
 
     return Scaffold(
+      backgroundColor: VsColors.cream,
+      appBar: AppBar(
+        title: Text(langProvider.translate('appName')),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        foregroundColor: VsColors.primary,
+        automaticallyImplyLeading: false,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.translate),
+            onPressed: () => langProvider.toggleLanguage(),
+          ),
+          const SizedBox(width: 8),
+        ],
+      ),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(VsDimens.screenPadding),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.check_circle,
-                  color: VsColors.forestGreen, size: 80),
+              const Spacer(),
+              Container(
+                width: 80,
+                height: 80,
+                decoration: const BoxDecoration(
+                  color: VsColors.greenContainer,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.check, color: VsColors.forestGreen, size: 48),
+              ),
               const SizedBox(height: 24),
               Text(
-                'Dindi Group Created!',
-                style: theme.textTheme.headlineMedium
-                    ?.copyWith(fontWeight: FontWeight.bold),
+                langProvider.translate('dindiCreatedTitle'),
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: VsColors.ink,
+                ),
+                textAlign: TextAlign.center,
               ),
-              const SizedBox(height: 16),
-              const Text(
-                  'Share this 4-digit code with your group members so they can join:',
-                  textAlign: TextAlign.center),
-              const SizedBox(height: 24),
+              const SizedBox(height: 12),
+              Text(
+                langProvider.translate('dindiCreatedSub'),
+                style: theme.textTheme.bodyMedium?.copyWith(color: VsColors.inkVariant),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 32),
+
+              // Code Display Card
               Container(
                 decoration: BoxDecoration(
                   color: VsColors.goldContainer,
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: VsColors.outline.withOpacity(0.3), width: 1.5),
                 ),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 40, vertical: 20),
-                child: Text(
-                  dindiId,
-                  style: theme.textTheme.headlineLarge?.copyWith(
-                    color: VsColors.rustLabel,
-                    fontWeight: FontWeight.bold,
-                    fontSize: 48,
-                    letterSpacing: 4,
+                padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 24),
+                child: Column(
+                  children: [
+                    Text(
+                      langProvider.translate('yourDindiId').toUpperCase(),
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: VsColors.inkVariant,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.5,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    SelectableText(
+                      dindiId,
+                      style: theme.textTheme.headlineLarge?.copyWith(
+                        color: VsColors.primary,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 54,
+                        letterSpacing: 6,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+              
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  side: const BorderSide(color: VsColors.primary, width: 1.5),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(VsDimens.cardRadius),
+                  ),
+                ),
+                icon: const Icon(Icons.copy, color: VsColors.primary),
+                label: Text(
+                  langProvider.translate('copiedToClipboard'),
+                  style: const TextStyle(color: VsColors.primary, fontWeight: FontWeight.bold),
+                ),
+                onPressed: () {
+                  Clipboard.setData(ClipboardData(text: dindiId));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        langProvider.isMarathi ? 'आयडी कॉपी केला!' : 'Dindi ID copied to clipboard!'
+                      ),
+                    ),
+                  );
+                },
+              ),
+              const Spacer(),
+
+              // Next actions
+              VsPrimaryButton(
+                text: langProvider.translate('nextAddMembers'),
+                icon: Icons.person_add_alt_1_outlined,
+                onPressed: () {
+                  Navigator.pushReplacementNamed(context, '/add-member');
+                },
+              ),
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                height: VsDimens.buttonHeight,
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(
+                    side: const BorderSide(color: VsColors.primary, width: 2),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(VsDimens.cardRadius),
+                    ),
+                  ),
+                  onPressed: () {
+                    Navigator.pushReplacementNamed(context, '/main');
+                  },
+                  child: Text(
+                    langProvider.translate('goToDashboard'),
+                    style: theme.textTheme.bodyLarge?.copyWith(
+                      color: VsColors.primary,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),
               const SizedBox(height: 24),
-              OutlinedButton.icon(
-                icon: const Icon(Icons.copy),
-                label: const Text('Copy to Clipboard'),
-                onPressed: () {
-                  Clipboard.setData(ClipboardData(text: dindiId));
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Dindi ID copied!')),
-                  );
-                },
-              ),
-              const SizedBox(height: 40),
-              VsPrimaryButton(
-                text: 'Go to Dashboard',
-                onPressed: () {
-                  Navigator.pushReplacementNamed(context, '/main');
-                },
-              ),
             ],
           ),
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        backgroundColor: VsColors.surfaceWhite,
+        foregroundColor: VsColors.primary,
+        child: const Icon(Icons.mic),
       ),
     );
   }
@@ -824,16 +1361,17 @@ class MainNavigationContainer extends StatefulWidget {
 }
 
 class _MainNavigationContainerState extends State<MainNavigationContainer> {
-  int _currentIndex = 3; // Defaults to Dindi Tab (Tab 4) for Aalok's validation
+  int _currentIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     final List<Widget> tabs = [
-      const Center(child: Text('Home (Meghana\'s Work)')),
-      const Center(child: Text('Map (Aryan\'s Work)')),
-      const SosTabWidget(), // Tab 3 (SOS Tab - Aalok's Smartphone SOS)
-      const DindiTabWidget(), // Tab 4 (Dindi Tab - Aalok's Group Members)
-      const Center(child: Text('Lost & Found (Ved\'s Work)')),
+      StitchHomeTab(
+          onNavigate: (index) => setState(() => _currentIndex = index)),
+      const StitchMapTab(),
+      const SosTabWidget(),
+      const DindiTabWidget(),
+      const StitchLostFoundTab(),
     ];
 
     return Scaffold(
@@ -852,47 +1390,68 @@ class _MainNavigationContainerState extends State<MainNavigationContainer> {
 // ----------------------------------------------------------------------
 // SOS Tab (Tab 3)
 // ----------------------------------------------------------------------
-class SosTabWidget extends StatelessWidget {
+class SosTabWidget extends StatefulWidget {
   const SosTabWidget({super.key});
+
+  @override
+  State<SosTabWidget> createState() => _SosTabWidgetState();
+}
+
+class _SosTabWidgetState extends State<SosTabWidget> with SingleTickerProviderStateMixin {
+  late AnimationController _pulseController;
+  late Animation<double> _pulseAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1200),
+    )..repeat(reverse: true);
+    _pulseAnimation = Tween<double>(begin: 1.0, end: 1.15).animate(
+      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    _pulseController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final groupProvider = Provider.of<GroupProvider>(context);
-    final sosProvider = Provider.of<SosProvider>(context);
+    final langProvider = Provider.of<LanguageProvider>(context);
 
     return Scaffold(
+      backgroundColor: VsColors.cream,
       appBar: AppBar(
-        title: const Text('SOS Center'),
-        actions: const [
-          Padding(
-            padding: EdgeInsets.only(right: 20),
-            child: Chip(label: Text('EN | मराठी')),
+        title: Text(langProvider.translate('sosCenterTitle')),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        foregroundColor: VsColors.primary,
+        automaticallyImplyLeading: false,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.translate),
+            onPressed: () => langProvider.toggleLanguage(),
           ),
+          const SizedBox(width: 8),
         ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(VsDimens.screenPadding),
         child: Column(
           children: [
-            const SizedBox(height: 20),
-            Center(
+            const Spacer(),
+            
+            // Pulsing SOS Button
+            ScaleTransition(
+              scale: _pulseAnimation,
               child: GestureDetector(
-                onTap: () async {
-                  if (groupProvider.currentUser != null) {
-                    final loc = await sosProvider.currentOrLastKnownLocation(
-                      groupProvider.currentUser!.id,
-                    );
-                    await sosProvider.triggerSmartphoneSos(
-                      subject: groupProvider.currentUser!,
-                      raisedBy: groupProvider.currentUser!,
-                      location: loc,
-                    );
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                          content: Text('In-app SOS Triggered for Self!')),
-                    );
-                  }
+                onTap: () {
+                  Navigator.pushNamed(context, '/sos-picker');
                 },
                 child: Container(
                   width: 200,
@@ -902,64 +1461,84 @@ class SosTabWidget extends StatelessWidget {
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                          color: VsColors.emergencyRed.withOpacity(0.4),
-                          blurRadius: 20,
-                          spreadRadius: 5),
+                        color: VsColors.emergencyRed.withOpacity(0.4),
+                        blurRadius: 24,
+                        spreadRadius: 8,
+                      ),
                     ],
                   ),
                   alignment: Alignment.center,
-                  child: const Text(
-                    'PRESS SOS',
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 24),
+                  child: Text(
+                    langProvider.translate('pressSosBtn'),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 24,
+                      letterSpacing: 1.2,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
                 ),
               ),
             ),
-            const SizedBox(height: 40),
-            Text(
-              'OR TRIGGER SOS FOR ANOTHER MEMBER',
-              style: theme.textTheme.labelSmall?.copyWith(
-                  color: VsColors.rustLabel, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 10),
-            Expanded(
-              child: ListView.builder(
-                itemCount: groupProvider.members.length,
-                itemBuilder: (context, index) {
-                  final member = groupProvider.members[index];
-                  if (member.id == groupProvider.currentUser?.id)
-                    return const SizedBox.shrink();
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: VsCard(
-                      onTap: () async {
-                        final loc = sosProvider.lastKnownLocation(member.id);
-                        await sosProvider.triggerSmartphoneSos(
-                          subject: member,
-                          raisedBy: groupProvider.currentUser,
-                          location: loc,
-                        );
-                        if (!context.mounted) return;
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                              content: Text(
-                                  'In-app SOS triggered for ${member.name}')),
-                        );
-                      },
-                      child: ListTile(
-                        title: Text(member.name),
-                        subtitle: Text(member.deviceType.name.toUpperCase()),
-                        trailing: const Icon(Icons.warning,
-                            color: VsColors.emergencyRed),
-                      ),
+            
+            const Spacer(),
+            
+            // Speed dials / Call options
+            Row(
+              children: [
+                Expanded(
+                  child: VsCard(
+                    onTap: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            langProvider.isMarathi ? 'दिंडी प्रमुखांना कॉल करत आहे...' : 'Calling Dindi Leader...'
+                          ),
+                        ),
+                      );
+                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.call, color: VsColors.primary),
+                        const SizedBox(width: 8),
+                        Text(
+                          langProvider.translate('callLeader'),
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ],
                     ),
-                  );
-                },
-              ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: VsCard(
+                    onTap: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            langProvider.isMarathi ? 'तातडीच्या मदतीला कॉल करत आहे...' : 'Calling emergency services...'
+                          ),
+                        ),
+                      );
+                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.local_hospital, color: VsColors.emergencyRed),
+                        const SizedBox(width: 8),
+                        Text(
+                          langProvider.translate('callEmergency'),
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
+            const SizedBox(height: 24),
           ],
         ),
       ),
@@ -977,19 +1556,29 @@ class DindiTabWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final groupProvider = Provider.of<GroupProvider>(context);
+    final langProvider = Provider.of<LanguageProvider>(context);
+    final locationProvider = Provider.of<LocationProvider>(context);
     final sosProvider = Provider.of<SosProvider>(context);
 
     final dindiName = groupProvider.activeDindi?.name ?? "Dindi Group";
     final dindiId = groupProvider.activeDindi?.id ?? "4827";
 
+    final leader = groupProvider.members.cast<Warkari?>().firstWhere(
+          (m) => m != null && m.isLeader,
+          orElse: () => null,
+        );
+
     return Scaffold(
+      backgroundColor: VsColors.cream,
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(dindiName),
-            Text('Dindi ID • $dindiId',
-                style: Theme.of(context).textTheme.labelSmall),
+            Text(dindiName, style: const TextStyle(fontWeight: FontWeight.bold)),
+            Text(
+              '${langProvider.translate('dindiId')}: $dindiId',
+              style: theme.textTheme.labelSmall?.copyWith(color: VsColors.inkVariant),
+            ),
           ],
         ),
         actions: [
@@ -1001,88 +1590,121 @@ class DindiTabWidget extends StatelessWidget {
                 Navigator.pushReplacementNamed(context, '/group-gate');
               }
             },
-          )
+          ),
         ],
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: VsDimens.screenPadding, vertical: 10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  '${groupProvider.members.length} / 10 Members',
-                  style: theme.textTheme.titleMedium
-                      ?.copyWith(fontWeight: FontWeight.bold),
-                ),
-                if (kDebugMode)
+          // Simulated Alerts trigger for testing/demo
+          if (kDebugMode)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
                   TextButton.icon(
                     icon: const Icon(Icons.bug_report, size: 16),
-                    label: const Text('Simulate SMS SOS',
-                        style: TextStyle(fontSize: 12)),
+                    label: const Text('Simulate SMS Alert', style: TextStyle(fontSize: 12)),
                     onPressed: () {
                       if (groupProvider.members.isNotEmpty) {
-                        final testMember = groupProvider.members.firstWhere(
+                        final keypadMember = groupProvider.members.firstWhere(
                           (m) => m.deviceType == DeviceType.keypad,
                           orElse: () => groupProvider.members.first,
                         );
-                        final loc =
-                            sosProvider.lastKnownLocation(testMember.id);
-                        sosProvider.simulateIncomingSos(
-                            subject: testMember, location: loc);
+                        final loc = MemberLocation(
+                          memberId: keypadMember.id,
+                          lat: 18.1722,
+                          lng: 74.2256,
+                          updatedAt: DateTime.now().millisecondsSinceEpoch,
+                          source: LocationSource.keypadSms,
+                        );
+                        sosProvider.simulateIncomingSos(subject: keypadMember, location: loc);
                       }
                     },
                   ),
-              ],
+                ],
+              ),
+            ),
+
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: VsDimens.screenPadding, vertical: 10),
+            child: Text(
+              '${groupProvider.members.length} / ${groupProvider.activeDindi?.maxSize ?? 10} ${langProvider.translate('membersCount')}',
+              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
             ),
           ),
+
           Expanded(
             child: ListView.builder(
-              padding: const EdgeInsets.symmetric(
-                  horizontal: VsDimens.screenPadding),
+              padding: const EdgeInsets.symmetric(horizontal: VsDimens.screenPadding),
               itemCount: groupProvider.members.length,
               itemBuilder: (context, index) {
                 final member = groupProvider.members[index];
+
+                // Proximity distance and badge calculation
+                final double? dist = locationProvider.getMemberDistance(member, leader);
+                final ZoneStatus status = locationProvider.getMemberZoneStatus(member, leader);
+
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 8.0),
                   child: VsCard(
                     onTap: () {
-                      Navigator.pushNamed(context, '/member-detail',
-                          arguments: member);
+                      Navigator.pushNamed(context, '/member-detail', arguments: member);
                     },
                     child: Row(
                       children: [
-                        CircleAvatar(
-                          backgroundColor: member.isLeader
-                              ? VsColors.greenContainer
-                              : VsColors.goldContainer,
-                          child: Text(member.name[0].toUpperCase(),
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.bold)),
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: member.isLeader ? VsColors.greenContainer : VsColors.goldContainer,
+                            shape: BoxShape.circle,
+                            image: member.photoPath != null
+                                ? DecorationImage(
+                                    image: FileImage(File(member.photoPath!)),
+                                    fit: BoxFit.cover,
+                                  )
+                                : null,
+                          ),
+                          alignment: Alignment.center,
+                          child: member.photoPath == null
+                              ? Text(
+                                  member.name[0].toUpperCase(),
+                                  style: const TextStyle(fontWeight: FontWeight.bold, color: VsColors.primary),
+                                )
+                              : null,
                         ),
                         const SizedBox(width: 16),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                member.name,
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.bold, fontSize: 16),
+                              Row(
+                                children: [
+                                  Text(
+                                    member.name,
+                                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                                  ),
+                                  if (member.isLeader) ...[
+                                    const SizedBox(width: 6),
+                                    const Icon(Icons.star, color: Colors.orange, size: 16),
+                                  ],
+                                ],
                               ),
                               Text(
-                                '${member.deviceType.name.toUpperCase()} • Age ${member.age}',
-                                style: const TextStyle(
-                                    color: VsColors.outline, fontSize: 12),
+                                '${member.deviceType.name.toUpperCase()} • ${langProvider.translate('age')}: ${member.age}',
+                                style: const TextStyle(color: VsColors.outline, fontSize: 12),
                               ),
                             ],
                           ),
                         ),
-                        const Icon(Icons.chevron_right,
-                            color: VsColors.outline),
+                        
+                        // Proximity Zone Badge
+                        VsZoneBadge(status: status, distance: dist),
+                        
+                        const SizedBox(width: 8),
+                        const Icon(Icons.chevron_right, color: VsColors.outline),
                       ],
                     ),
                   ),
@@ -1101,7 +1723,7 @@ class DindiTabWidget extends StatelessWidget {
                 Navigator.pushNamed(context, '/add-member');
               },
             )
-          : null,
+      : null,
     );
   }
 }

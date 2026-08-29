@@ -31,7 +31,7 @@ class VsFloatingNav extends StatelessWidget {
         color: VsColors.surfaceWhite,
         borderRadius: BorderRadius.circular(32),
         child: SizedBox(
-          height: 68,
+          height: 76,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: List.generate(_items.length, (index) {
@@ -50,16 +50,23 @@ class VsFloatingNav extends StatelessWidget {
                 child: InkResponse(
                   radius: 30,
                   onTap: () => onTap(index),
-                  child: Container(
-                    width: 52,
-                    height: 52,
+                    child: Container(
+                    width: 58,
+                    height: 62,
                     decoration: BoxDecoration(
                       color: selected
                           ? color.withValues(alpha: 0.12)
                           : Colors.transparent,
                       shape: BoxShape.circle,
                     ),
-                    child: Icon(item.icon, color: color, size: isSos ? 29 : 25),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(item.icon, color: color, size: isSos ? 28 : 23),
+                        const SizedBox(height: 2),
+                        Text(item.label, style: TextStyle(color: color, fontSize: 11, fontWeight: selected ? FontWeight.w700 : FontWeight.w500)),
+                      ],
+                    ),
                   ),
                 ),
               );

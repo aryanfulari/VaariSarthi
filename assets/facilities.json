@@ -8,28 +8,52 @@
     "note": "24/7 emergency care"
   },
   {
-    "id": "med-2",
-    "type": "medical",
-    "name": "Saswad Rural Hospital Clinic",
-    "lat": 18.3444,
-    "lng": 74.0305,
-    "note": "Emergency oxygen available"
-  },
-  {
-    "id": "med-3",
-    "type": "medical",
-    "name": "Jejuri Pilgrim Medical Post",
-    "lat": 18.2789,
-    "lng": 74.1611,
-    "note": "Cardiac first response"
-  },
-  {
     "id": "pol-1",
     "type": "police",
     "name": "Alandi Pilgrim Police Chowky",
     "lat": 18.6781,
     "lng": 73.8890,
     "note": "Crowd control and assistance"
+  },
+  {
+    "id": "wat-1",
+    "type": "water",
+    "name": "Alandi Temple Water Station",
+    "lat": 18.6765,
+    "lng": 73.8870,
+    "note": "Purified cold water tap"
+  },
+  {
+    "id": "toi-1",
+    "type": "toilet",
+    "name": "Alandi Public Toilet Block",
+    "lat": 18.6770,
+    "lng": 73.8880,
+    "note": "Clean sanitation facilities"
+  },
+  {
+    "id": "wat-2",
+    "type": "water",
+    "name": "Dehu Gatha Mandir Water Point",
+    "lat": 18.7202,
+    "lng": 73.7712,
+    "note": "RO filtered drinking water"
+  },
+  {
+    "id": "med-2",
+    "type": "medical",
+    "name": "Dehu Emergency Medical Tent",
+    "lat": 18.7210,
+    "lng": 73.7725,
+    "note": "First aid and dehydration therapy"
+  },
+  {
+    "id": "med-3",
+    "type": "medical",
+    "name": "Saswad Rural Hospital Clinic",
+    "lat": 18.3444,
+    "lng": 74.0305,
+    "note": "Emergency oxygen available"
   },
   {
     "id": "pol-2",
@@ -40,11 +64,195 @@
     "note": "Dindi route security"
   },
   {
+    "id": "wat-3",
+    "type": "water",
+    "name": "Saswad Bus Stand Water Tanker",
+    "lat": 18.3450,
+    "lng": 74.0315,
+    "note": "Municipal clean water tank"
+  },
+  {
+    "id": "toi-2",
+    "type": "toilet",
+    "name": "Saswad Pilgrim Toilet Block",
+    "lat": 18.3430,
+    "lng": 74.0295,
+    "note": "Separate blocks for men & women"
+  },
+  {
+    "id": "med-4",
+    "type": "medical",
+    "name": "Jejuri Pilgrim Medical Post",
+    "lat": 18.2789,
+    "lng": 74.1611,
+    "note": "Cardiac first response"
+  },
+  {
     "id": "pol-3",
     "type": "police",
     "name": "Jejuri Police Help Center",
     "lat": 18.2810,
     "lng": 74.1595,
     "note": "Security and missing reports"
+  },
+  {
+    "id": "wat-4",
+    "type": "water",
+    "name": "Jejuri Temple Ascent Water Tap",
+    "lat": 18.2800,
+    "lng": 74.1605,
+    "note": "Fresh drinking water on steps"
+  },
+  {
+    "id": "toi-3",
+    "type": "toilet",
+    "name": "Jejuri Foothill Public Toilet",
+    "lat": 18.2795,
+    "lng": 74.1588,
+    "note": "Clean municipal toilet"
+  },
+  {
+    "id": "med-5",
+    "type": "medical",
+    "name": "Walha Medical Camp 2",
+    "lat": 18.1722,
+    "lng": 74.2256,
+    "note": "General checkup & bandage camp"
+  },
+  {
+    "id": "pol-4",
+    "type": "police",
+    "name": "Walha Police Station Chowky",
+    "lat": 18.1715,
+    "lng": 74.2248,
+    "note": "Local security and assistance"
+  },
+  {
+    "id": "wat-5",
+    "type": "water",
+    "name": "Walha Water Filtration Point",
+    "lat": 18.1730,
+    "lng": 74.2265,
+    "note": "Free filtered water for warkaris"
+  },
+  {
+    "id": "toi-4",
+    "type": "toilet",
+    "name": "Walha Temporary Sanitation Unit",
+    "lat": 18.1725,
+    "lng": 74.2260,
+    "note": "Mobile bio-toilets"
+  },
+  {
+    "id": "med-6",
+    "type": "medical",
+    "name": "Lonand Primary Health Center",
+    "lat": 18.0461,
+    "lng": 74.2514,
+    "note": "Full time medical staff"
+  },
+  {
+    "id": "pol-5",
+    "type": "police",
+    "name": "Lonand Help Desk Police",
+    "lat": 18.0450,
+    "lng": 74.2505,
+    "note": "Missing person registration"
+  },
+  {
+    "id": "wat-6",
+    "type": "water",
+    "name": "Lonand Station Water Tank",
+    "lat": 18.0468,
+    "lng": 74.2520,
+    "note": "Safe drinking water supply"
+  },
+  {
+    "id": "toi-5",
+    "type": "toilet",
+    "name": "Lonand Market Toilet Center",
+    "lat": 18.0455,
+    "lng": 74.2510,
+    "note": "Sanitized toilet block"
+  },
+  {
+    "id": "med-7",
+    "type": "medical",
+    "name": "Phaltan Emergency Clinic",
+    "lat": 17.9833,
+    "lng": 74.4333,
+    "note": "Trauma and dehydration specialists"
+  },
+  {
+    "id": "pol-6",
+    "type": "police",
+    "name": "Phaltan Pilgrim Police Chowky",
+    "lat": 17.9820,
+    "lng": 74.4320,
+    "note": "24h pilgrim helpline desk"
+  },
+  {
+    "id": "wat-7",
+    "type": "water",
+    "name": "Phaltan Clean Water Booth",
+    "lat": 17.9840,
+    "lng": 74.4345,
+    "note": "Chilled drinking water dispenser"
+  },
+  {
+    "id": "med-8",
+    "type": "medical",
+    "name": "Natepute Medical Post",
+    "lat": 17.9258,
+    "lng": 74.6542,
+    "note": "24h first response and pharmacy"
+  },
+  {
+    "id": "pol-7",
+    "type": "police",
+    "name": "Natepute Police Help Desk",
+    "lat": 17.9245,
+    "lng": 74.6530,
+    "note": "Route security and lost-person desk"
+  },
+  {
+    "id": "wat-8",
+    "type": "water",
+    "name": "Natepute Pilgrim Water Station",
+    "lat": 17.9265,
+    "lng": 74.6550,
+    "note": "Continuous clean tap water"
+  },
+  {
+    "id": "med-9",
+    "type": "medical",
+    "name": "Pandharpur Temple Medical Center",
+    "lat": 17.6781,
+    "lng": 75.3278,
+    "note": "State-level emergency center"
+  },
+  {
+    "id": "pol-8",
+    "type": "police",
+    "name": "Pandharpur Central Police Desk",
+    "lat": 17.6795,
+    "lng": 75.3265,
+    "note": "Lost & Found command center"
+  },
+  {
+    "id": "wat-9",
+    "type": "water",
+    "name": "Pandharpur River Ghat Water Point",
+    "lat": 17.6770,
+    "lng": 75.3290,
+    "note": "Safe drinking water taps"
+  },
+  {
+    "id": "toi-6",
+    "type": "toilet",
+    "name": "Pandharpur Main Sanitation Block",
+    "lat": 17.6785,
+    "lng": 75.3270,
+    "note": "Large high-capacity pilgrim block"
   }
 ]
