@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 import '../models/lost_found_item.dart';
 import '../utils/app_theme.dart';
+import '../utils/date_formatters.dart';
+import '../utils/route_stops.dart';
 
 class ReportCard extends StatelessWidget {
   final LostFoundReport report;
@@ -10,8 +13,15 @@ class ReportCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool isLost = report.type == ReportType.lostPerson || report.type == ReportType.lostItem;
-    final bool isPerson = report.type == ReportType.lostPerson || report.type == ReportType.foundPerson;
+    final l10n = AppLocalizations.of(context);
+    final bool isLost =
+        report.type == ReportType.lostPerson || report.type == ReportType.lostItem;
+    final bool isPerson =
+        report.type == ReportType.lostPerson || report.type == ReportType.foundPerson;
+
+    final badgeText = isLost
+        ? (isPerson ? l10n.lostPersonBadge : l10n.lostItemBadge)
+        : (isPerson ? l10n.foundPersonBadge : l10n.foundItemBadge);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
@@ -33,7 +43,7 @@ class ReportCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
-                      isLost ? (isPerson ? 'LOST PERSON' : 'LOST ITEM') : (isPerson ? 'FOUND PERSON' : 'FOUND ITEM'),
+                      badgeText,
                       style: TextStyle(
                         color: isLost ? const Color(0xFFB45F06) : const Color(0xFF008080),
                         fontWeight: FontWeight.bold,
@@ -42,7 +52,7 @@ class ReportCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    report.timeAgo,
+                    formatTimeAgo(l10n, report.createdAt),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
@@ -75,7 +85,11 @@ class ReportCard extends StatelessWidget {
                         color: Colors.grey[100],
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: Icon(isPerson ? Icons.person : Icons.shopping_bag, size: 40, color: Colors.grey[400]),
+                      child: Icon(
+                        isPerson ? Icons.person : Icons.shopping_bag,
+                        size: 40,
+                        color: Colors.grey[400],
+                      ),
                     ),
                   const SizedBox(width: 16),
                   Expanded(
@@ -84,7 +98,10 @@ class ReportCard extends StatelessWidget {
                       children: [
                         Text(
                           report.title,
-                          style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 18),
+                          style: Theme.of(context)
+                              .textTheme
+                              .titleLarge
+                              ?.copyWith(fontSize: 18),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -103,12 +120,16 @@ class ReportCard extends StatelessWidget {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  const Icon(Icons.location_on_outlined, size: 16, color: AppTheme.primaryColor),
+                  const Icon(Icons.location_on_outlined,
+                      size: 16, color: AppTheme.primaryColor),
                   const SizedBox(width: 4),
                   Expanded(
                     child: Text(
-                      report.locationNote ?? report.routeStop.displayName,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppTheme.textPrimary),
+                      report.locationNote ?? routeStopLabel(l10n, report.routeStop),
+                      style: Theme.of(context)
+                          .textTheme
+                          .bodyMedium
+                          ?.copyWith(color: AppTheme.textPrimary),
                     ),
                   ),
                 ],
@@ -121,11 +142,20 @@ class ReportCard extends StatelessWidget {
                   child: TextButton.icon(
                     onPressed: () {},
                     icon: const Icon(Icons.phone, size: 18, color: Colors.white),
-                    label: const Text('Contact Family', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+                    label: Text(
+                      l10n.contactFamily,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     style: TextButton.styleFrom(
                       backgroundColor: const Color(0xFFB03A2E),
-                      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 32, vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                   ),
                 ),

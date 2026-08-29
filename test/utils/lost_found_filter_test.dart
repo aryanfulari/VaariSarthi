@@ -22,7 +22,7 @@ void main() {
         category: LostFoundFilterCategory.missingPersons,
       );
       expect(filtered.every((r) => r.type == ReportType.lostPerson || r.type == ReportType.foundPerson), isTrue);
-      expect(filtered.length, equals(6)); // 3 lostPerson + 3 foundPerson in seed
+      expect(filtered.length, equals(6));
     });
 
     test('Filters by Category: Lost Items', () {
@@ -31,7 +31,7 @@ void main() {
         category: LostFoundFilterCategory.lostItems,
       );
       expect(filtered.every((r) => r.type == ReportType.lostItem), isTrue);
-      expect(filtered.length, equals(1)); // 1 lostItem in seed
+      expect(filtered.length, equals(1));
     });
 
     test('Filters by Category: Found Items', () {
@@ -40,7 +40,7 @@ void main() {
         category: LostFoundFilterCategory.foundItems,
       );
       expect(filtered.every((r) => r.type == ReportType.foundItem), isTrue);
-      expect(filtered.length, equals(1)); // 1 foundItem in seed
+      expect(filtered.length, equals(1));
     });
 
     test('Filters by specific ReportType', () {
@@ -83,9 +83,8 @@ void main() {
       expect(queryEnglish.length, equals(1));
       expect(queryEnglish.first.title, equals('Brown Leather Wallet'));
 
-      final queryLocation = filterReports(seedReports, query: 'Medical Tent');
-      expect(queryLocation.length, equals(1));
-      expect(queryLocation.first.id, equals('1'));
+      final queryLocation = filterReports(seedReports, query: 'Walha');
+      expect(queryLocation.length, equals(2));
     });
 
     test('LostFoundFilter object apply helper with multiple criteria', () {
@@ -98,14 +97,6 @@ void main() {
       final result = filter.apply(seedReports);
       expect(result.length, equals(2));
       expect(result.every((r) => r.routeStop == RouteStop.walha && r.status == ReportStatus.open), isTrue);
-    });
-
-    test('LostFoundFilterCategory fromLabel helper', () {
-      expect(LostFoundFilterCategory.fromLabel('All Reports'), LostFoundFilterCategory.all);
-      expect(LostFoundFilterCategory.fromLabel('missing persons'), LostFoundFilterCategory.missingPersons);
-      expect(LostFoundFilterCategory.fromLabel('Lost Items'), LostFoundFilterCategory.lostItems);
-      expect(LostFoundFilterCategory.fromLabel('Found Items'), LostFoundFilterCategory.foundItems);
-      expect(LostFoundFilterCategory.fromLabel('unknown'), LostFoundFilterCategory.all);
     });
   });
 }

@@ -1,0 +1,121 @@
+{
+  "@@locale": "en",
+  "appTitle": "VaariSarthi",
+  "@appTitle": { "description": "The title of the application" },
+  "languageToggle": "EN | मराठी",
+  "back": "Back",
+  "submit": "Submit",
+  "submitReport": "Submit Report",
+  "reportSubmittedSuccessfully": "Report Submitted Successfully",
+  "save": "Save",
+  "cancel": "Cancel",
+  "optional": "Optional",
+
+  "lostAndFound": "Lost & Found",
+  "allReports": "All Reports",
+  "missingPersons": "Missing Persons",
+  "lostItems": "Lost Items",
+  "foundItems": "Found Items",
+  "foundPersons": "Found Persons",
+  "noReportsFound": "No reports found",
+  "recentReports": "Recent Reports",
+  "possibleMatches": "Possible Matches",
+  "nearbyReports": "Nearby Reports",
+
+  "lostPersonBadge": "LOST PERSON",
+  "lostItemBadge": "LOST ITEM",
+  "foundPersonBadge": "FOUND PERSON",
+  "foundItemBadge": "FOUND ITEM",
+  "contactFamily": "Contact Family",
+
+  "justNow": "Just now",
+  "minutesAgo": "{count, plural, =1{1 min ago} other{{count} mins ago}}",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "hoursAgo": "{count, plural, =1{1 hr ago} other{{count} hrs ago}}",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "daysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@daysAgo": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "reportSelectionSubtitle": "Report a missing person or belonging, and we'll look for possible matches among nearby reports.",
+  "reportLostPerson": "Report Lost Person",
+  "reportLostBelonging": "Report Lost Belonging",
+  "reportFoundPerson": "Report Found Person",
+  "reportFoundItem": "Report Found Item",
+
+  "reportLostPersonTitle": "Report Lost Person",
+  "addPhotoOptional": "Add Photo (Optional)",
+  "personNameLabel": "Name",
+  "personNameHint": "Enter their name",
+  "approxAgeLabel": "Approximate Age",
+  "genderLabel": "Gender",
+  "clothingDescriptionLabel": "Clothing Description",
+  "clothingDescriptionHint": "e.g. White cap, orange shawl",
+  "lastSeenNearLabel": "Last Seen Near",
+  "approxWhenLabel": "Approximately When",
+  "additionalDetailsLabel": "Additional Details",
+  "additionalDetailsHint": "Any other details that might help",
+
+  "reportLostItemTitle": "Report Lost Belonging",
+  "itemTypeLabel": "Item Type",
+  "itemNameLabel": "Item Name",
+  "itemNameHint": "e.g. Black Backpack",
+  "distinguishingCharacteristicsLabel": "Distinguishing Characteristics",
+  "distinguishingCharacteristicsHint": "Any marks, stickers, or unique details",
+
+  "stopPune": "Pune",
+  "stopSaswad": "Saswad",
+  "stopJejuri": "Jejuri",
+  "stopWalha": "Walha",
+  "stopLonand": "Lonand",
+  "stopPhaltan": "Phaltan",
+  "stopWakhri": "Wakhri",
+  "stopPandharpur": "Pandharpur",
+
+  "statusOpen": "Open",
+  "statusResolved": "Resolved",
+
+  "genderMale": "Male",
+  "genderFemale": "Female",
+  "genderOther": "Other",
+  "genderPreferNotToSay": "Prefer not to say",
+
+  "ageChild": "Child (0-12)",
+  "ageTeen": "Teen (13-19)",
+  "ageAdult": "Adult (20-40)",
+  "ageMiddleAged": "Middle-aged (41-60)",
+  "ageElderly": "Elderly (60+)",
+
+  "timeWithinHour": "Within the last hour",
+  "timeFewHoursAgo": "A few hours ago",
+  "timeTodayMorning": "Today morning",
+  "timeYesterday": "Yesterday",
+  "timeMoreThanDay": "More than a day ago",
+
+  "itemTypeBag": "Bag",
+  "itemTypeWallet": "Wallet / Purse",
+  "itemTypePhone": "Mobile / Electronic",
+  "itemTypeJewelry": "Jewelry",
+  "itemTypeClothing": "Clothing",
+  "itemTypeDocument": "ID / Documents",
+  "itemTypeOther": "Other",
+
+  "validationRequiredField": "This field is required",
+  "validationEnterValidPhone": "Please enter a valid phone number",
+  "validationEnterValidName": "Please enter a name",
+
+  "loading": "Loading...",
+  "errorGeneric": "Something went wrong. Please try again.",
+  "emptyFeedMessage": "No lost or found reports currently available."
+}

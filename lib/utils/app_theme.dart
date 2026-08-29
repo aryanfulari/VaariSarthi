@@ -25,25 +25,32 @@ class AppTheme {
         error: errorColor,
       ),
       scaffoldBackgroundColor: backgroundColor,
+      fontFamilyFallback: const ['NotoSansDevanagari'],
       textTheme: GoogleFonts.poppinsTextTheme().copyWith(
         displayLarge: GoogleFonts.poppins(
           fontSize: 28,
           fontWeight: FontWeight.bold,
           color: textPrimary,
+          height: 1.4,
         ),
         titleLarge: GoogleFonts.poppins(
           fontSize: 20,
           fontWeight: FontWeight.w600,
           color: textPrimary,
+          height: 1.4,
         ),
         bodyLarge: GoogleFonts.poppins(
           fontSize: 16,
           color: textPrimary,
+          height: 1.4,
         ),
         bodyMedium: GoogleFonts.poppins(
           fontSize: 14,
           color: textSecondary,
+          height: 1.4,
         ),
+      ).apply(
+        fontFamilyFallback: const ['NotoSansDevanagari'],
       ),
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.transparent,

@@ -1,22 +1,27 @@
+import '../l10n/app_localizations.dart';
 import '../models/lost_found_item.dart';
 import 'route_stops.dart';
 
 enum LostFoundFilterCategory {
-  all('All Reports'),
-  missingPersons('Missing Persons'),
-  lostItems('Lost Items'),
-  foundItems('Found Items');
+  all,
+  missingPersons,
+  lostItems,
+  foundItems;
 
-  final String label;
-  const LostFoundFilterCategory(this.label);
+  String get key => name;
+}
 
-  static LostFoundFilterCategory fromLabel(String label) {
-    for (final cat in LostFoundFilterCategory.values) {
-      if (cat.label.toLowerCase() == label.toLowerCase()) {
-        return cat;
-      }
-    }
-    return LostFoundFilterCategory.all;
+String filterCategoryLabel(
+    AppLocalizations l10n, LostFoundFilterCategory category) {
+  switch (category) {
+    case LostFoundFilterCategory.all:
+      return l10n.allReports;
+    case LostFoundFilterCategory.missingPersons:
+      return l10n.missingPersons;
+    case LostFoundFilterCategory.lostItems:
+      return l10n.lostItems;
+    case LostFoundFilterCategory.foundItems:
+      return l10n.foundItems;
   }
 }
 
@@ -60,7 +65,8 @@ List<LostFoundReport> filterReports(
       case LostFoundFilterCategory.all:
         break;
       case LostFoundFilterCategory.missingPersons:
-        if (report.type != ReportType.lostPerson && report.type != ReportType.foundPerson) {
+        if (report.type != ReportType.lostPerson &&
+            report.type != ReportType.foundPerson) {
           return false;
         }
         break;
@@ -93,9 +99,14 @@ List<LostFoundReport> filterReports(
       final titleMatch = report.title.toLowerCase().contains(q);
       final descMatch = report.description.toLowerCase().contains(q);
       final noteMatch = report.locationNote?.toLowerCase().contains(q) ?? false;
-      final stopMatch = report.routeStop.displayName.toLowerCase().contains(q);
-      final reporterMatch = report.reporterName?.toLowerCase().contains(q) ?? false;
-      if (!titleMatch && !descMatch && !noteMatch && !stopMatch && !reporterMatch) {
+      final stopMatch = report.routeStop.name.toLowerCase().contains(q);
+      final reporterMatch =
+          report.reporterName?.toLowerCase().contains(q) ?? false;
+      if (!titleMatch &&
+          !descMatch &&
+          !noteMatch &&
+          !stopMatch &&
+          !reporterMatch) {
         return false;
       }
     }

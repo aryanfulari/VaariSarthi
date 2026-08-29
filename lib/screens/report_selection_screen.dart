@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_localizations.dart';
 import '../utils/app_theme.dart';
-import 'report_person_screen.dart';
 import 'report_item_screen.dart';
+import 'report_person_screen.dart';
 
 class ReportSelectionScreen extends StatelessWidget {
   const ReportSelectionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Lost & Found'),
+        title: Text(l10n.lostAndFound),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
@@ -22,48 +25,74 @@ class ReportSelectionScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Lost & Found',
-              style: Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 32),
+              l10n.lostAndFound,
+              style: Theme.of(context)
+                  .textTheme
+                  .displayLarge
+                  ?.copyWith(fontSize: 32),
             ),
             const SizedBox(height: 8),
             Text(
-              'Report a missing person or belonging, and we\'ll look for possible matches among nearby reports.',
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16),
+              l10n.reportSelectionSubtitle,
+              style:
+                  Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 16),
             ),
             const SizedBox(height: 32),
             _buildOptionCard(
               context,
               icon: Icons.person_add_alt_1_outlined,
-              title: 'Report Lost Person',
+              title: l10n.reportLostPerson,
               onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => const ReportPersonScreen()));
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const ReportPersonScreen()),
+                );
               },
             ),
             const SizedBox(height: 16),
             _buildOptionCard(
               context,
               icon: Icons.shopping_bag_outlined,
-              title: 'Report Lost Belonging',
+              title: l10n.reportLostBelonging,
               onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => const ReportItemScreen()));
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const ReportItemScreen()),
+                );
               },
             ),
             const SizedBox(height: 32),
             Text(
-              'Recent Reports',
+              l10n.recentReports,
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 16),
-            // Minimal list as seen in screenshots
-            _buildRecentReportItem('FOUND', 'Lonand', 'Unidentified elderly Warkari', 'A few hours ago'),
-            _buildRecentReportItem('FOUND', 'Walha', 'Unidentified young boy', 'Within the last hour'),
+            _buildRecentReportItem(
+              l10n.foundPersonBadge,
+              l10n.stopLonand,
+              'Unidentified elderly Warkari',
+              l10n.timeFewHoursAgo,
+            ),
+            _buildRecentReportItem(
+              l10n.foundPersonBadge,
+              l10n.stopWalha,
+              'Unidentified young boy',
+              l10n.timeWithinHour,
+            ),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildOptionCard(BuildContext context, {required IconData icon, required String title, required VoidCallback onTap}) {
+  Widget _buildOptionCard(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required VoidCallback onTap,
+  }) {
     return Card(
       child: InkWell(
         onTap: onTap,
@@ -81,9 +110,14 @@ class ReportSelectionScreen extends StatelessWidget {
                 child: Icon(icon, color: AppTheme.textPrimary, size: 28),
               ),
               const SizedBox(width: 20),
-              Text(
-                title,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 18),
+              Expanded(
+                child: Text(
+                  title,
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(fontSize: 18),
+                ),
               ),
             ],
           ),
@@ -92,7 +126,8 @@ class ReportSelectionScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildRecentReportItem(String type, String location, String title, String time) {
+  Widget _buildRecentReportItem(
+      String type, String location, String title, String time) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12.0),
       child: Row(
@@ -110,7 +145,10 @@ class ReportSelectionScreen extends StatelessWidget {
                   children: [
                     Text(
                       type,
-                      style: const TextStyle(color: Colors.teal, fontWeight: FontWeight.bold, fontSize: 12),
+                      style: const TextStyle(
+                          color: Colors.teal,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12),
                     ),
                     const Text(' • ', style: TextStyle(color: Colors.grey)),
                     Text(
@@ -121,7 +159,8 @@ class ReportSelectionScreen extends StatelessWidget {
                 ),
                 Text(
                   title,
-                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                  style:
+                      const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                 ),
                 Text(
                   time,

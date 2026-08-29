@@ -1,16 +1,14 @@
+import '../l10n/app_localizations.dart';
+
 enum RouteStop {
-  pune('Pune'),
-  saswad('Saswad'),
-  jejuri('Jejuri'),
-  walha('Walha'),
-  lonand('Lonand'),
-  phaltan('Phaltan'),
-  wakhri('Wakhri'),
-  pandharpur('Pandharpur');
-
-  final String displayName;
-
-  const RouteStop(this.displayName);
+  pune,
+  saswad,
+  jejuri,
+  walha,
+  lonand,
+  phaltan,
+  wakhri,
+  pandharpur;
 
   String get key => name;
 
@@ -29,5 +27,26 @@ enum RouteStop {
       }
     }
     return null;
+  }
+}
+
+String routeStopLabel(AppLocalizations l10n, RouteStop stop) {
+  switch (stop) {
+    case RouteStop.pune:
+      return l10n.stopPune;
+    case RouteStop.saswad:
+      return l10n.stopSaswad;
+    case RouteStop.jejuri:
+      return l10n.stopJejuri;
+    case RouteStop.walha:
+      return l10n.stopWalha;
+    case RouteStop.lonand:
+      return l10n.stopLonand;
+    case RouteStop.phaltan:
+      return l10n.stopPhaltan;
+    case RouteStop.wakhri:
+      return l10n.stopWakhri;
+    case RouteStop.pandharpur:
+      return l10n.stopPandharpur;
   }
 }
