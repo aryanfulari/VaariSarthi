@@ -51,22 +51,22 @@ class ReportCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (report.imageUrl != null)
-                     ClipRRect(
-                        borderRadius: BorderRadius.circular(12),
-                        child: Image.asset(
-                          report.imageUrl!,
+                  if (report.photoPath != null)
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(
+                        report.photoPath!,
+                        width: 80,
+                        height: 80,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) => Container(
                           width: 80,
                           height: 80,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) => Container(
-                            width: 80,
-                            height: 80,
-                            color: Colors.grey[200],
-                            child: const Icon(Icons.image_not_supported),
-                          ),
+                          color: Colors.grey[200],
+                          child: const Icon(Icons.image_not_supported),
                         ),
-                      )
+                      ),
+                    )
                   else
                     Container(
                       width: 80,
@@ -107,7 +107,7 @@ class ReportCard extends StatelessWidget {
                   const SizedBox(width: 4),
                   Expanded(
                     child: Text(
-                      report.location,
+                      report.locationNote ?? report.routeStop.displayName,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppTheme.textPrimary),
                     ),
                   ),
