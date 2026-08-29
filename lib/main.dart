@@ -26,6 +26,7 @@ import 'screens/sos/incoming_sms_sos_screen.dart';
 import 'widgets/vs_card.dart';
 import 'widgets/vs_button.dart';
 import 'widgets/vs_demo_banner.dart';
+import 'widgets/vs_floating_nav.dart';
 import 'services/notification_service.dart';
 
 void main() async {
@@ -840,26 +841,9 @@ class _MainNavigationContainerState extends State<MainNavigationContainer> {
         index: _currentIndex,
         children: tabs,
       ),
-      bottomNavigationBar: BottomNavigationBar(
+      bottomNavigationBar: VsFloatingNav(
         currentIndex: _currentIndex,
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: VsColors.terracotta,
-        unselectedItemColor: VsColors.outline,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.map), label: 'Map'),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.warning, color: VsColors.emergencyRed),
-              label: 'SOS'),
-          BottomNavigationBarItem(icon: Icon(Icons.groups), label: 'Dindi'),
-          BottomNavigationBarItem(
-              icon: Icon(Icons.search), label: 'Lost & Found'),
-        ],
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
+        onTap: (index) => setState(() => _currentIndex = index),
       ),
     );
   }
@@ -878,7 +862,15 @@ class SosTabWidget extends StatelessWidget {
     final sosProvider = Provider.of<SosProvider>(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('SOS Center')),
+      appBar: AppBar(
+        title: const Text('SOS Center'),
+        actions: const [
+          Padding(
+            padding: EdgeInsets.only(right: 20),
+            child: Chip(label: Text('EN | मराठी')),
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(VsDimens.screenPadding),
         child: Column(
@@ -940,12 +932,9 @@ class SosTabWidget extends StatelessWidget {
                   final member = groupProvider.members[index];
                   if (member.id == groupProvider.currentUser?.id)
                     return const SizedBox.shrink();
-                  return Card(
-                    margin: const EdgeInsets.symmetric(vertical: 6),
-                    child: ListTile(
-                      title: Text(member.name),
-                      trailing: const Icon(Icons.warning,
-                          color: VsColors.emergencyRed),
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: VsCard(
                       onTap: () async {
                         final loc = sosProvider.lastKnownLocation(member.id);
                         await sosProvider.triggerSmartphoneSos(
@@ -953,12 +942,19 @@ class SosTabWidget extends StatelessWidget {
                           raisedBy: groupProvider.currentUser,
                           location: loc,
                         );
+                        if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                               content: Text(
-                                  'In-app SOS Triggered for ${member.name}!')),
+                                  'In-app SOS triggered for ${member.name}')),
                         );
                       },
+                      child: ListTile(
+                        title: Text(member.name),
+                        subtitle: Text(member.deviceType.name.toUpperCase()),
+                        trailing: const Icon(Icons.warning,
+                            color: VsColors.emergencyRed),
+                      ),
                     ),
                   );
                 },
@@ -988,7 +984,14 @@ class DindiTabWidget extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('$dindiName (ID: $dindiId)'),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(dindiName),
+            Text('Dindi ID • $dindiId',
+                style: Theme.of(context).textTheme.labelSmall),
+          ],
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.exit_to_app),
