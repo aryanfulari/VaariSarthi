@@ -1,0 +1,50 @@
+[
+  {
+    "id": "med-1",
+    "type": "medical",
+    "name": "Alandi Medical Camp 1",
+    "lat": 18.6756,
+    "lng": 73.8864,
+    "note": "24/7 emergency care"
+  },
+  {
+    "id": "med-2",
+    "type": "medical",
+    "name": "Saswad Rural Hospital Clinic",
+    "lat": 18.3444,
+    "lng": 74.0305,
+    "note": "Emergency oxygen available"
+  },
+  {
+    "id": "med-3",
+    "type": "medical",
+    "name": "Jejuri Pilgrim Medical Post",
+    "lat": 18.2789,
+    "lng": 74.1611,
+    "note": "Cardiac first response"
+  },
+  {
+    "id": "pol-1",
+    "type": "police",
+    "name": "Alandi Pilgrim Police Chowky",
+    "lat": 18.6781,
+    "lng": 73.8890,
+    "note": "Crowd control and assistance"
+  },
+  {
+    "id": "pol-2",
+    "type": "police",
+    "name": "Saswad Police Station Assist",
+    "lat": 18.3421,
+    "lng": 74.0289,
+    "note": "Dindi route security"
+  },
+  {
+    "id": "pol-3",
+    "type": "police",
+    "name": "Jejuri Police Help Center",
+    "lat": 18.2810,
+    "lng": 74.1595,
+    "note": "Security and missing reports"
+  }
+]
