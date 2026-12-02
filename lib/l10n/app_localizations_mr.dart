@@ -174,13 +174,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String daysAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count दिवसांपूर्वी',
-      one: '१ दिवसापूर्वी',
-    );
-    return '$_temp0';
+    return '१ दिवसापूर्वी';
   }
 
   @override

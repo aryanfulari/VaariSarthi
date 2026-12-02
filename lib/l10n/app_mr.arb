@@ -53,7 +53,7 @@
   "justNow": "आत्ताच",
   "minutesAgo": "{count, plural, =1{१ मिनिटापूर्वी} other{{count} मिनिटांपूर्वी}}",
   "hoursAgo": "{count, plural, =1{१ तासापूर्वी} other{{count} तासांपूर्वी}}",
-  "daysAgo": "{count, plural, =1{१ दिवसापूर्वी} other{{count} दिवसांपूर्वी}}",
+  "daysAgo": "१ दिवसापूर्वी",
 
   "reportSelectionSubtitle": "हरवलेली व्यक्ती किंवा वस्तूची नोंद करा, आम्ही जवळपासच्या नोंदींमधून संभाव्य जुळणी शोधू.",
   "reportLostPerson": "हरवलेल्या व्यक्तीची नोंद करा",

@@ -395,7 +395,7 @@ abstract class AppLocalizations {
   /// No description provided for @daysAgo.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  /// **'1 day ago'**
   String daysAgo(int count);
 
   /// No description provided for @reportSelectionSubtitle.

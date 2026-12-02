@@ -371,7 +371,7 @@ class _LostFoundFeedScreenState extends State<LostFoundFeedScreen> {
 
   Widget _buildStackedFABs(BuildContext context, AppLocalizations l10n) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 70.0),
+      padding: const EdgeInsets.only(bottom: 1.0),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.end,
